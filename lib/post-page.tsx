@@ -122,8 +122,6 @@ export async function renderPost(slug: string, lang: Locale = DEFAULT_LOCALE) {
       image: (post.image ?? undefined) as { asset?: { url?: string } } | undefined,
       _updatedAt: post._updatedAt,
       jsonLd: post.jsonLd,
-      publisherName: resolveBrand(global as BrandSiteInput | null).name,
-      publisherLogoUrl: buildUrl('/ohmni.svg'),
       inLanguage: lang,
     }),
   ]

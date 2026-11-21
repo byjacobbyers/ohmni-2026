@@ -20,6 +20,10 @@ const defaultTitle = brand.name
 const defaultDescription = brand.description
 const defaultOgImage = `${baseUrl}/opengraph-image.png`
 
+/** Stable node ids, so every page's JSON-LD links into one graph */
+const ORGANIZATION_ID = `${baseUrl}/#organization`
+const WEBSITE_ID = `${baseUrl}/#website`
+
 export type SeoType = {
   metaTitle?: string
   metaDesc?: string
@@ -231,6 +235,10 @@ export function generateWebPageJsonLd(data: {
     name,
     ...(description && { description }),
     url: pageUrl,
+    // Service is not a kind of WebPage, so it points to its provider instead
+    ...(pageType === 'Service'
+      ? { provider: { '@id': ORGANIZATION_ID } }
+      : { isPartOf: { '@id': WEBSITE_ID } }),
     ...(data.inLanguage && { inLanguage: data.inLanguage }),
     ...(data._updatedAt && { dateModified: new Date(data._updatedAt).toISOString() }),
   }
@@ -247,9 +255,6 @@ export function generateArticleJsonLd(data: {
   image?: { asset?: { url?: string } }
   _updatedAt?: string
   jsonLd?: ArticleJsonLdOverrides | null
-  /** Organization name for the publisher node */
-  publisherName?: string
-  publisherLogoUrl?: string
   inLanguage?: string
 }) {
   const articleUrl = data.url.startsWith('http') ? data.url : buildUrl(data.url)
@@ -282,15 +287,8 @@ export function generateArticleJsonLd(data: {
       image: urlFor(data.image.asset as Parameters<typeof urlFor>[0]).width(1200).height(630).url(),
     }),
     ...(data._updatedAt && { dateModified: new Date(data._updatedAt).toISOString() }),
-    ...(data.publisherName && {
-      publisher: {
-        '@type': 'Organization',
-        name: data.publisherName,
-        ...(data.publisherLogoUrl && {
-          logo: { '@type': 'ImageObject', url: data.publisherLogoUrl },
-        }),
-      },
-    }),
+    // The site shell renders the Organization node on every page
+    publisher: { '@id': ORGANIZATION_ID },
   }
 }
 
@@ -476,13 +474,16 @@ export function generateOrganizationJsonLd(site: SiteType | null) {
     return {
       '@context': 'https://schema.org',
       '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
       name: brand.name,
       url: baseUrl,
     }
   }
   const org = site.organizationJsonLd
+  // Width only, so the logo keeps its own shape: Google wants at least 112x112,
+  // and a fixed 600x60 cropped the square mark to a strip.
   const logoUrl = org?.logo?.asset?.url
-    ? (urlFor(org.logo.asset as Parameters<typeof urlFor>[0]).width(600).height(60).url())
+    ? urlFor(org.logo.asset as Parameters<typeof urlFor>[0]).width(600).url()
     : undefined
   const name = org?.name || site.title || site.altTitle || brand.name
   const siteUrl = org?.url || baseUrl
@@ -491,6 +492,7 @@ export function generateOrganizationJsonLd(site: SiteType | null) {
   const schema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORGANIZATION_ID,
     name,
     ...(org?.legalName && { legalName: org.legalName }),
     ...(org?.description && { description: org.description }),
@@ -551,9 +553,10 @@ export function generateWebSiteJsonLd(site: SiteType | null) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': WEBSITE_ID,
     name,
     url: baseUrl,
-    publisher: { '@type': 'Organization', name },
+    publisher: { '@id': ORGANIZATION_ID },
   }
 }
 
