@@ -20,13 +20,6 @@ export const routeQuery = groq`
   blank,
   titleAttr,
   ariaLabel,
-  utm {
-    source,
-    medium,
-    campaign,
-    term,
-    content
-  },
   trackingId,
   relAttributes,
   dataAttributes[] {

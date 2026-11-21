@@ -2,14 +2,6 @@ import { PageType } from '../documents/page-type'
 import { EventType } from '../documents/event-type'
 import { PostType } from '../documents/post-type'
 
-export type UtmParametersType = {
-  source?: string
-  medium?: string
-  campaign?: string
-  term?: string
-  content?: string
-}
-
 export type DataAttributeType = {
   key: string
   value: string
@@ -42,7 +34,6 @@ export type BaseRouteType = {
   blank?: boolean
   titleAttr?: string
   ariaLabel?: string
-  utm?: UtmParametersType
   trackingId?: string
   relAttributes?: string[]
   dataAttributes?: DataAttributeType[]

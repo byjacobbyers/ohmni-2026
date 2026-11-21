@@ -122,45 +122,6 @@ export default defineType({
       group: 'general',
     }),
     defineField({
-      title: 'UTM Parameters',
-      name: 'utm',
-      type: 'object',
-      group: 'advanced',
-      description: 'Add UTM parameters for campaign tracking',
-      fields: [
-        {
-          title: 'Source',
-          name: 'source',
-          type: 'string',
-          description: 'e.g., google, newsletter, facebook',
-        },
-        {
-          title: 'Medium',
-          name: 'medium',
-          type: 'string',
-          description: 'e.g., email, cpc, social, organic',
-        },
-        {
-          title: 'Campaign',
-          name: 'campaign',
-          type: 'string',
-          description: 'e.g., spring_sale, product_launch',
-        },
-        {
-          title: 'Term',
-          name: 'term',
-          type: 'string',
-          description: 'Optional: Paid search keywords',
-        },
-        {
-          title: 'Content',
-          name: 'content',
-          type: 'string',
-          description: 'Optional: For A/B testing or ad variations',
-        },
-      ],
-    }),
-    defineField({
       title: 'Event name',
       name: 'trackingId',
       type: 'string',

@@ -15,22 +15,6 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
-export type Utm = {
-  source?: string;
-  medium?: string;
-  campaign?: string;
-  term?: string;
-  content?: string;
-};
-
-export type RouteUtm = {
-  source?: string;
-  medium?: string;
-  campaign?: string;
-  term?: string;
-  content?: string;
-};
-
 export type AutoShareImage = {
   heading?: SimpleText;
   background?: "primary" | "secondary" | "black" | "site";
@@ -224,7 +208,6 @@ export type LinkWithRoute = {
   email?: string;
   telephone?: string;
   blank?: boolean;
-  utm?: Utm;
   trackingId?: string;
   ariaLabel?: string;
   relAttributes?: Array<string>;
@@ -273,7 +256,6 @@ export type Route = {
   email?: string;
   telephone?: string;
   blank?: boolean;
-  utm?: RouteUtm;
   trackingId?: string;
   ariaLabel?: string;
   relAttributes?: Array<string>;
@@ -1311,8 +1293,6 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | Utm
-  | RouteUtm
   | AutoShareImage
   | EventJsonLd
   | ArticleJsonLd
@@ -1405,12 +1385,12 @@ export type AllSanitySchemaTypes =
 
 // Source: sanity/queries/components/page-nav-query.ts
 // Variable: navItemsQuery
-// Query: items[] {    _key,    _type,    _type == "route" => {        _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }    },    _type == "subNav" => {      title,      display,      items[] {        _key,        description,        icon,        route {            _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }        }      }    }  }
+// Query: items[] {    _key,    _type,    _type == "route" => {        _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }    },    _type == "subNav" => {      title,      display,      items[] {        _key,        description,        icon,        route {            _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }        }      }    }  }
 export type NavItemsQueryResult = never;
 
 // Source: sanity/queries/components/page-nav-query.ts
 // Variable: headerQuery
-// Query: *[_type == "navigation" && _id == $id][0] {    title,      items[] {    _key,    _type,    _type == "route" => {        _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }    },    _type == "subNav" => {      title,      display,      items[] {        _key,        description,        icon,        route {            _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }        }      }    }  }  }
+// Query: *[_type == "navigation" && _id == $id][0] {    title,      items[] {    _key,    _type,    _type == "route" => {        _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }    },    _type == "subNav" => {      title,      display,      items[] {        _key,        description,        icon,        route {            _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }        }      }    }  }  }
 export type HeaderQueryResult = {
   title: string | null;
   items: Array<
@@ -1468,13 +1448,6 @@ export type HeaderQueryResult = {
         blank: boolean | null;
         titleAttr: string | null;
         ariaLabel: string | null;
-        utm: {
-          source: string | null;
-          medium: string | null;
-          campaign: string | null;
-          term: string | null;
-          content: string | null;
-        } | null;
         trackingId: string | null;
         relAttributes: Array<string> | null;
         dataAttributes: Array<{
@@ -1554,13 +1527,6 @@ export type HeaderQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -1576,7 +1542,7 @@ export type HeaderQueryResult = {
 
 // Source: sanity/queries/components/page-nav-query.ts
 // Variable: footerQuery
-// Query: *[_type == "navigation" && _id == $id][0] {    title,      items[] {    _key,    _type,    _type == "route" => {        _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }    },    _type == "subNav" => {      title,      display,      items[] {        _key,        description,        icon,        route {            _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }        }      }    }  }  }
+// Query: *[_type == "navigation" && _id == $id][0] {    title,      items[] {    _key,    _type,    _type == "route" => {        _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }    },    _type == "subNav" => {      title,      display,      items[] {        _key,        description,        icon,        route {            _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }        }      }    }  }  }
 export type FooterQueryResult = {
   title: string | null;
   items: Array<
@@ -1634,13 +1600,6 @@ export type FooterQueryResult = {
         blank: boolean | null;
         titleAttr: string | null;
         ariaLabel: string | null;
-        utm: {
-          source: string | null;
-          medium: string | null;
-          campaign: string | null;
-          term: string | null;
-          content: string | null;
-        } | null;
         trackingId: string | null;
         relAttributes: Array<string> | null;
         dataAttributes: Array<{
@@ -1720,13 +1679,6 @@ export type FooterQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -1742,7 +1694,7 @@ export type FooterQueryResult = {
 
 // Source: sanity/queries/documents/announcement-query.ts
 // Variable: AnnouncementQuery
-// Query: *[_type == "announcement" && active == true && startDate <= $today && endDate >= $today && coalesce(language, "en") == $lang][0] {    _id,    message,    route {        _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }    }  }
+// Query: *[_type == "announcement" && active == true && startDate <= $today && endDate >= $today && coalesce(language, "en") == $lang][0] {    _id,    message,    route {        _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  }    }  }
 export type AnnouncementQueryResult = {
   _id: string;
   message: string | null;
@@ -1799,13 +1751,6 @@ export type AnnouncementQueryResult = {
     blank: boolean | null;
     titleAttr: string | null;
     ariaLabel: string | null;
-    utm: {
-      source: string | null;
-      medium: string | null;
-      campaign: string | null;
-      term: string | null;
-      content: string | null;
-    } | null;
     trackingId: string | null;
     relAttributes: Array<string> | null;
     dataAttributes: Array<{
@@ -1860,7 +1805,7 @@ export type EventsQueryResult = Array<{
 
 // Source: sanity/queries/documents/event-query.ts
 // Variable: eventQuery
-// Query: *[_type == "event" && slug.current == $slug][0] {  _id,  _type,  _updatedAt,  title,  slug,  image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  startDate,  endDate,  timeString,  "category": category->title,  soldOut,  location,  seo {    ...,    shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }  },  jsonLd,    sections[] {    ...,    _type == 'coverBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      muxUrlMobile {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'heroBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      video {   asset-> {      _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }  } },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'bannerBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'ctaBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'textBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'embedBlock' => {      ...,      embedCode {        _type,        code,        language,        filename      }    },    _type == 'formBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }},      form-> {  _id,  title,  "slug": slug.current,  "language": coalesce(language, "en"),  active,  submitLabel,  showOptIn,  optInLabel,  fields[] {    _key,    fieldType,    label,    name,    placeholder,    required,    inputType  },  disclaimer[] {  ...,  markDefs[] { ... }}}    },    _type == 'imageBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl { asset-> { playbackId } },      muxUrlMobile { asset-> { playbackId } }    },    _type == 'columnBlock' => {      ...,      intro[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      excerpt[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      columns[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        },        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }      }    },    _type == 'panelsBlock' => {      ...,      panels[] { ..., body[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } } },      note[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } }    },    _type == 'postsBlock' => {      ...    },    _type == 'eventsBlock' => {      ...    },    _type == 'teamMemberBlock' => {      ...,      member-> {        _id,        title,        "slug": slug.current,        primaryJobTitle,        secondaryJobTitle,        email,        phone,        socials,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'logoBarBlock' => {      ...,      logos[] {        ...,        logo {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }      }    },    _type == 'quoteBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      quote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'statsBlock' => {      ...,      heading[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      stats[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      },      footnote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      }    },    _type == 'galleryBlock' => {      ...,      images[] {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }    },    _type == 'faqBlock' => {      ...,      faqs[] {        question,        answer[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'splitScrollBlock' => {      ...,      title[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      items[] {        ...,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    }  }}
+// Query: *[_type == "event" && slug.current == $slug][0] {  _id,  _type,  _updatedAt,  title,  slug,  image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  startDate,  endDate,  timeString,  "category": category->title,  soldOut,  location,  seo {    ...,    shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }  },  jsonLd,    sections[] {    ...,    _type == 'coverBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      muxUrlMobile {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'heroBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      video {   asset-> {      _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }  } },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'bannerBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'ctaBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'textBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'embedBlock' => {      ...,      embedCode {        _type,        code,        language,        filename      }    },    _type == 'formBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }},      form-> {  _id,  title,  "slug": slug.current,  "language": coalesce(language, "en"),  active,  submitLabel,  showOptIn,  optInLabel,  fields[] {    _key,    fieldType,    label,    name,    placeholder,    required,    inputType  },  disclaimer[] {  ...,  markDefs[] { ... }}}    },    _type == 'imageBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl { asset-> { playbackId } },      muxUrlMobile { asset-> { playbackId } }    },    _type == 'columnBlock' => {      ...,      intro[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      excerpt[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      columns[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        },        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }      }    },    _type == 'panelsBlock' => {      ...,      panels[] { ..., body[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } } },      note[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } }    },    _type == 'postsBlock' => {      ...    },    _type == 'eventsBlock' => {      ...    },    _type == 'teamMemberBlock' => {      ...,      member-> {        _id,        title,        "slug": slug.current,        primaryJobTitle,        secondaryJobTitle,        email,        phone,        socials,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'logoBarBlock' => {      ...,      logos[] {        ...,        logo {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }      }    },    _type == 'quoteBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      quote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'statsBlock' => {      ...,      heading[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      stats[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      },      footnote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      }    },    _type == 'galleryBlock' => {      ...,      images[] {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }    },    _type == 'faqBlock' => {      ...,      faqs[] {        question,        answer[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'splitScrollBlock' => {      ...,      title[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      items[] {        ...,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    }  }}
 export type EventQueryResult = {
   _id: string;
   _type: "event";
@@ -1997,13 +1942,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -2077,13 +2015,6 @@ export type EventQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -2158,13 +2089,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -2238,13 +2162,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -2322,13 +2239,6 @@ export type EventQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -2437,13 +2347,6 @@ export type EventQueryResult = {
               blank: boolean | null;
               titleAttr: string | null;
               ariaLabel: string | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               relAttributes: Array<string> | null;
               dataAttributes: Array<{
@@ -2511,13 +2414,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -2625,13 +2521,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -2705,13 +2594,6 @@ export type EventQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -2881,13 +2763,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -2961,13 +2836,6 @@ export type EventQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -3075,13 +2943,6 @@ export type EventQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -3165,13 +3026,6 @@ export type EventQueryResult = {
                 email: string | null;
                 telephone: string | null;
                 blank: boolean | null;
-                utm: {
-                  source: string | null;
-                  medium: string | null;
-                  campaign: string | null;
-                  term: string | null;
-                  content: string | null;
-                } | null;
                 trackingId: string | null;
                 ariaLabel: string | null;
                 relAttributes: Array<string> | null;
@@ -3262,7 +3116,6 @@ export type EventQueryResult = {
               email?: string;
               telephone?: string;
               blank?: boolean;
-              utm?: Utm;
               trackingId?: string;
               ariaLabel?: string;
               relAttributes?: Array<string>;
@@ -3403,13 +3256,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -3483,13 +3329,6 @@ export type EventQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -3688,13 +3527,6 @@ export type EventQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -3772,13 +3604,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -3868,13 +3693,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -3975,13 +3793,6 @@ export type EventQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -4054,13 +3865,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -4161,13 +3965,6 @@ export type EventQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -4250,13 +4047,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -4360,13 +4150,6 @@ export type EventQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -4443,13 +4226,6 @@ export type EventQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -4566,13 +4342,6 @@ export type EventQueryResult = {
                   email: string | null;
                   telephone: string | null;
                   blank: boolean | null;
-                  utm: {
-                    source: string | null;
-                    medium: string | null;
-                    campaign: string | null;
-                    term: string | null;
-                    content: string | null;
-                  } | null;
                   trackingId: string | null;
                   ariaLabel: string | null;
                   relAttributes: Array<string> | null;
@@ -4667,13 +4436,6 @@ export type EventQueryResult = {
                 email: string | null;
                 telephone: string | null;
                 blank: boolean | null;
-                utm: {
-                  source: string | null;
-                  medium: string | null;
-                  campaign: string | null;
-                  term: string | null;
-                  content: string | null;
-                } | null;
                 trackingId: string | null;
                 ariaLabel: string | null;
                 relAttributes: Array<string> | null;
@@ -4764,7 +4526,6 @@ export type FormSettingsQueryResult = {
       email?: string;
       telephone?: string;
       blank?: boolean;
-      utm?: Utm;
       trackingId?: string;
       ariaLabel?: string;
       relAttributes?: Array<string>;
@@ -5036,7 +4797,7 @@ export type PagesQueryResult = Array<{
 
 // Source: sanity/queries/documents/page-query.ts
 // Variable: pageQuery
-// Query: *[_type == "page" && slug.current == $slug && coalesce(language, "en") == $lang][0] {  _id,  _updatedAt,  title,  "slug": slug.current,  "language": coalesce(language, "en"),  // every language this slug exists in, for hreflang and the toggle  "alternates": *[_type == "page" && slug.current == ^.slug.current && !(_id in path("drafts.**"))].language,  backgroundColor,  seo {    ...,    shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }  },  jsonLd,    sections[] {    ...,    _type == 'coverBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      muxUrlMobile {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'heroBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      video {   asset-> {      _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }  } },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'bannerBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'ctaBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'textBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'embedBlock' => {      ...,      embedCode {        _type,        code,        language,        filename      }    },    _type == 'formBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }},      form-> {  _id,  title,  "slug": slug.current,  "language": coalesce(language, "en"),  active,  submitLabel,  showOptIn,  optInLabel,  fields[] {    _key,    fieldType,    label,    name,    placeholder,    required,    inputType  },  disclaimer[] {  ...,  markDefs[] { ... }}}    },    _type == 'imageBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl { asset-> { playbackId } },      muxUrlMobile { asset-> { playbackId } }    },    _type == 'columnBlock' => {      ...,      intro[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      excerpt[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      columns[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        },        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }      }    },    _type == 'panelsBlock' => {      ...,      panels[] { ..., body[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } } },      note[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } }    },    _type == 'postsBlock' => {      ...    },    _type == 'eventsBlock' => {      ...    },    _type == 'teamMemberBlock' => {      ...,      member-> {        _id,        title,        "slug": slug.current,        primaryJobTitle,        secondaryJobTitle,        email,        phone,        socials,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'logoBarBlock' => {      ...,      logos[] {        ...,        logo {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }      }    },    _type == 'quoteBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      quote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'statsBlock' => {      ...,      heading[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      stats[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      },      footnote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      }    },    _type == 'galleryBlock' => {      ...,      images[] {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }    },    _type == 'faqBlock' => {      ...,      faqs[] {        question,        answer[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'splitScrollBlock' => {      ...,      title[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      items[] {        ...,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    }  }}
+// Query: *[_type == "page" && slug.current == $slug && coalesce(language, "en") == $lang][0] {  _id,  _updatedAt,  title,  "slug": slug.current,  "language": coalesce(language, "en"),  // every language this slug exists in, for hreflang and the toggle  "alternates": *[_type == "page" && slug.current == ^.slug.current && !(_id in path("drafts.**"))].language,  backgroundColor,  seo {    ...,    shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }  },  jsonLd,    sections[] {    ...,    _type == 'coverBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      muxUrlMobile {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'heroBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      video {   asset-> {      _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }  } },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'bannerBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'ctaBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'textBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'embedBlock' => {      ...,      embedCode {        _type,        code,        language,        filename      }    },    _type == 'formBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }},      form-> {  _id,  title,  "slug": slug.current,  "language": coalesce(language, "en"),  active,  submitLabel,  showOptIn,  optInLabel,  fields[] {    _key,    fieldType,    label,    name,    placeholder,    required,    inputType  },  disclaimer[] {  ...,  markDefs[] { ... }}}    },    _type == 'imageBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl { asset-> { playbackId } },      muxUrlMobile { asset-> { playbackId } }    },    _type == 'columnBlock' => {      ...,      intro[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      excerpt[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      columns[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        },        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }      }    },    _type == 'panelsBlock' => {      ...,      panels[] { ..., body[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } } },      note[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } }    },    _type == 'postsBlock' => {      ...    },    _type == 'eventsBlock' => {      ...    },    _type == 'teamMemberBlock' => {      ...,      member-> {        _id,        title,        "slug": slug.current,        primaryJobTitle,        secondaryJobTitle,        email,        phone,        socials,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'logoBarBlock' => {      ...,      logos[] {        ...,        logo {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }      }    },    _type == 'quoteBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      quote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'statsBlock' => {      ...,      heading[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      stats[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      },      footnote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      }    },    _type == 'galleryBlock' => {      ...,      images[] {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }    },    _type == 'faqBlock' => {      ...,      faqs[] {        question,        answer[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'splitScrollBlock' => {      ...,      title[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      items[] {        ...,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    }  }}
 export type PageQueryResult = {
   _id: string;
   _updatedAt: string;
@@ -5143,13 +4904,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -5223,13 +4977,6 @@ export type PageQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -5304,13 +5051,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -5384,13 +5124,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -5468,13 +5201,6 @@ export type PageQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -5583,13 +5309,6 @@ export type PageQueryResult = {
               blank: boolean | null;
               titleAttr: string | null;
               ariaLabel: string | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               relAttributes: Array<string> | null;
               dataAttributes: Array<{
@@ -5657,13 +5376,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -5771,13 +5483,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -5851,13 +5556,6 @@ export type PageQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -6027,13 +5725,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -6107,13 +5798,6 @@ export type PageQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -6221,13 +5905,6 @@ export type PageQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -6311,13 +5988,6 @@ export type PageQueryResult = {
                 email: string | null;
                 telephone: string | null;
                 blank: boolean | null;
-                utm: {
-                  source: string | null;
-                  medium: string | null;
-                  campaign: string | null;
-                  term: string | null;
-                  content: string | null;
-                } | null;
                 trackingId: string | null;
                 ariaLabel: string | null;
                 relAttributes: Array<string> | null;
@@ -6408,7 +6078,6 @@ export type PageQueryResult = {
               email?: string;
               telephone?: string;
               blank?: boolean;
-              utm?: Utm;
               trackingId?: string;
               ariaLabel?: string;
               relAttributes?: Array<string>;
@@ -6549,13 +6218,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -6629,13 +6291,6 @@ export type PageQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -6834,13 +6489,6 @@ export type PageQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -6918,13 +6566,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -7014,13 +6655,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -7121,13 +6755,6 @@ export type PageQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -7200,13 +6827,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -7307,13 +6927,6 @@ export type PageQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -7396,13 +7009,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -7506,13 +7112,6 @@ export type PageQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -7589,13 +7188,6 @@ export type PageQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -7712,13 +7304,6 @@ export type PageQueryResult = {
                   email: string | null;
                   telephone: string | null;
                   blank: boolean | null;
-                  utm: {
-                    source: string | null;
-                    medium: string | null;
-                    campaign: string | null;
-                    term: string | null;
-                    content: string | null;
-                  } | null;
                   trackingId: string | null;
                   ariaLabel: string | null;
                   relAttributes: Array<string> | null;
@@ -7813,13 +7398,6 @@ export type PageQueryResult = {
                 email: string | null;
                 telephone: string | null;
                 blank: boolean | null;
-                utm: {
-                  source: string | null;
-                  medium: string | null;
-                  campaign: string | null;
-                  term: string | null;
-                  content: string | null;
-                } | null;
                 trackingId: string | null;
                 ariaLabel: string | null;
                 relAttributes: Array<string> | null;
@@ -7854,7 +7432,7 @@ export type PageQueryResult = {
 
 // Source: sanity/queries/documents/post-cta-settings-query.ts
 // Variable: postCtaSettingsQuery
-// Query: *[_type == "postCtaSettings" && coalesce(language, "en") == $lang][0] {  cta {    ...,    content[] {      ...,      markDefs[] {        ...,        _type == 'linkWithRoute' => select(          defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },          route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }        )      }    },    cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }  }}
+// Query: *[_type == "postCtaSettings" && coalesce(language, "en") == $lang][0] {  cta {    ...,    content[] {      ...,      markDefs[] {        ...,        _type == 'linkWithRoute' => select(          defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },          route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }        )      }    },    cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }  }}
 export type PostCtaSettingsQueryResult = {
   cta: {
     _type: "ctaBlock";
@@ -7911,13 +7489,6 @@ export type PostCtaSettingsQueryResult = {
         email: string | null;
         telephone: string | null;
         blank: boolean | null;
-        utm: {
-          source: string | null;
-          medium: string | null;
-          campaign: string | null;
-          term: string | null;
-          content: string | null;
-        } | null;
         trackingId: string | null;
         ariaLabel: string | null;
         relAttributes: Array<string> | null;
@@ -7991,13 +7562,6 @@ export type PostCtaSettingsQueryResult = {
         blank: boolean | null;
         titleAttr: string | null;
         ariaLabel: string | null;
-        utm: {
-          source: string | null;
-          medium: string | null;
-          campaign: string | null;
-          term: string | null;
-          content: string | null;
-        } | null;
         trackingId: string | null;
         relAttributes: Array<string> | null;
         dataAttributes: Array<{
@@ -8089,7 +7653,7 @@ export type PostsQueryResult = Array<{
 
 // Source: sanity/queries/documents/post-query.ts
 // Variable: postQuery
-// Query: *[_type == "post" && slug.current == $slug && coalesce(language, "en") == $lang][0] {  _id,  _type,  _updatedAt,  title,  slug,  "language": coalesce(language, "en"),  "alternates": *[_type == "post" && slug.current == ^.slug.current && !(_id in path("drafts.**"))].language,  image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  publishedAt,  author-> {  _id,  title,  "slug": slug.current,  primaryJobTitle,  secondaryJobTitle,  email,  phone,  socials,  image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  content},  "category": category->title,  excerpt,  seo {    ...,    shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }  },  jsonLd,  cta {    ...,    content[] {      ...,      markDefs[] {        ...,        _type == 'linkWithRoute' => select(          defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },          route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }        )      }    },    cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }  },  body[] {  ...,  _type == 'defaultImage' => {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  markDefs[] {    ...,    _type == 'linkWithRoute' => select(      defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },      route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }    )  }}}
+// Query: *[_type == "post" && slug.current == $slug && coalesce(language, "en") == $lang][0] {  _id,  _type,  _updatedAt,  title,  slug,  "language": coalesce(language, "en"),  "alternates": *[_type == "post" && slug.current == ^.slug.current && !(_id in path("drafts.**"))].language,  image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  publishedAt,  author-> {  _id,  title,  "slug": slug.current,  primaryJobTitle,  secondaryJobTitle,  email,  phone,  socials,  image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  content},  "category": category->title,  excerpt,  seo {    ...,    shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }  },  jsonLd,  cta {    ...,    content[] {      ...,      markDefs[] {        ...,        _type == 'linkWithRoute' => select(          defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },          route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }        )      }    },    cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }  },  body[] {  ...,  _type == 'defaultImage' => {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  markDefs[] {    ...,    _type == 'linkWithRoute' => select(      defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },      route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }    )  }}}
 export type PostQueryResult = {
   _id: string;
   _type: "post";
@@ -8254,13 +7818,6 @@ export type PostQueryResult = {
         email: string | null;
         telephone: string | null;
         blank: boolean | null;
-        utm: {
-          source: string | null;
-          medium: string | null;
-          campaign: string | null;
-          term: string | null;
-          content: string | null;
-        } | null;
         trackingId: string | null;
         ariaLabel: string | null;
         relAttributes: Array<string> | null;
@@ -8334,13 +7891,6 @@ export type PostQueryResult = {
         blank: boolean | null;
         titleAttr: string | null;
         ariaLabel: string | null;
-        utm: {
-          source: string | null;
-          medium: string | null;
-          campaign: string | null;
-          term: string | null;
-          content: string | null;
-        } | null;
         trackingId: string | null;
         relAttributes: Array<string> | null;
         dataAttributes: Array<{
@@ -8408,13 +7958,6 @@ export type PostQueryResult = {
           email: string | null;
           telephone: string | null;
           blank: boolean | null;
-          utm: {
-            source: string | null;
-            medium: string | null;
-            campaign: string | null;
-            term: string | null;
-            content: string | null;
-          } | null;
           trackingId: string | null;
           ariaLabel: string | null;
           relAttributes: Array<string> | null;
@@ -8478,7 +8021,7 @@ export type PresentationRoutesQueryResult = Array<{
 
 // Source: sanity/queries/documents/presentation-query.ts
 // Variable: presentationQuery
-// Query: *[_type == "presentation" && slug.current == $slug][0] {  _id,  title,  "slug": slug.current,  cornerMark,    sections[] {    ...,    _type == 'coverBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      muxUrlMobile {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'heroBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      video {   asset-> {      _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }  } },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'bannerBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'ctaBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'textBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'embedBlock' => {      ...,      embedCode {        _type,        code,        language,        filename      }    },    _type == 'formBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }},      form-> {  _id,  title,  "slug": slug.current,  "language": coalesce(language, "en"),  active,  submitLabel,  showOptIn,  optInLabel,  fields[] {    _key,    fieldType,    label,    name,    placeholder,    required,    inputType  },  disclaimer[] {  ...,  markDefs[] { ... }}}    },    _type == 'imageBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl { asset-> { playbackId } },      muxUrlMobile { asset-> { playbackId } }    },    _type == 'columnBlock' => {      ...,      intro[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      excerpt[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      columns[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        },        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }      }    },    _type == 'panelsBlock' => {      ...,      panels[] { ..., body[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } } },      note[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } }    },    _type == 'postsBlock' => {      ...    },    _type == 'eventsBlock' => {      ...    },    _type == 'teamMemberBlock' => {      ...,      member-> {        _id,        title,        "slug": slug.current,        primaryJobTitle,        secondaryJobTitle,        email,        phone,        socials,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'logoBarBlock' => {      ...,      logos[] {        ...,        logo {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }      }    },    _type == 'quoteBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      quote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'statsBlock' => {      ...,      heading[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      stats[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      },      footnote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      }    },    _type == 'galleryBlock' => {      ...,      images[] {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }    },    _type == 'faqBlock' => {      ...,      faqs[] {        question,        answer[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'splitScrollBlock' => {      ...,      title[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      items[] {        ...,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    }  }}
+// Query: *[_type == "presentation" && slug.current == $slug][0] {  _id,  title,  "slug": slug.current,  cornerMark,    sections[] {    ...,    _type == 'coverBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      muxUrlMobile {        _type,        asset-> {            _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }        },        thumbTime      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'heroBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      video {   asset-> {      _id,  _type,  _ref,  playbackId,  status,  data {    duration,    aspect_ratio  }  } },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'bannerBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'ctaBlock' => {      ...,      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } },      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'textBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }}    },    _type == 'embedBlock' => {      ...,      embedCode {        _type,        code,        language,        filename      }    },    _type == 'formBlock' => {      ...,      content[] {  ...,  markDefs[] {    ...,    _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })  }},      form-> {  _id,  title,  "slug": slug.current,  "language": coalesce(language, "en"),  active,  submitLabel,  showOptIn,  optInLabel,  fields[] {    _key,    fieldType,    label,    name,    placeholder,    required,    inputType  },  disclaimer[] {  ...,  markDefs[] { ... }}}    },    _type == 'imageBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      imageMobile {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      muxUrl { asset-> { playbackId } },      muxUrlMobile { asset-> { playbackId } }    },    _type == 'columnBlock' => {      ...,      intro[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      content[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      excerpt[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      columns[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        },        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }      }    },    _type == 'panelsBlock' => {      ...,      panels[] { ..., body[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } } },      note[] { ..., markDefs[] { ..., _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }) } }    },    _type == 'postsBlock' => {      ...    },    _type == 'eventsBlock' => {      ...    },    _type == 'teamMemberBlock' => {      ...,      member-> {        _id,        title,        "slug": slug.current,        primaryJobTitle,        secondaryJobTitle,        email,        phone,        socials,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'logoBarBlock' => {      ...,      logos[] {        ...,        logo {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }      }    },    _type == 'quoteBlock' => {      ...,      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      quote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }    },    _type == 'statsBlock' => {      ...,      heading[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },      stats[] {        ...,        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      },      footnote[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      }    },    _type == 'galleryBlock' => {      ...,      images[] {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }    },    _type == 'faqBlock' => {      ...,      faqs[] {        question,        answer[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    },    _type == 'splitScrollBlock' => {      ...,      title[] {        ...,        markDefs[] {          ...,          _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })        }      },      items[] {        ...,        image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },        content[] {          ...,          markDefs[] {            ...,            _type == 'linkWithRoute' => select(  defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },  route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } })          }        }      }    }  }}
 export type PresentationQueryResult = {
   _id: string;
   title: string;
@@ -8547,13 +8090,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -8627,13 +8163,6 @@ export type PresentationQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -8708,13 +8237,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -8788,13 +8310,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -8872,13 +8387,6 @@ export type PresentationQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -8987,13 +8495,6 @@ export type PresentationQueryResult = {
               blank: boolean | null;
               titleAttr: string | null;
               ariaLabel: string | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               relAttributes: Array<string> | null;
               dataAttributes: Array<{
@@ -9061,13 +8562,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -9175,13 +8669,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -9255,13 +8742,6 @@ export type PresentationQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -9431,13 +8911,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -9511,13 +8984,6 @@ export type PresentationQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -9625,13 +9091,6 @@ export type PresentationQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -9715,13 +9174,6 @@ export type PresentationQueryResult = {
                 email: string | null;
                 telephone: string | null;
                 blank: boolean | null;
-                utm: {
-                  source: string | null;
-                  medium: string | null;
-                  campaign: string | null;
-                  term: string | null;
-                  content: string | null;
-                } | null;
                 trackingId: string | null;
                 ariaLabel: string | null;
                 relAttributes: Array<string> | null;
@@ -9812,7 +9264,6 @@ export type PresentationQueryResult = {
               email?: string;
               telephone?: string;
               blank?: boolean;
-              utm?: Utm;
               trackingId?: string;
               ariaLabel?: string;
               relAttributes?: Array<string>;
@@ -9953,13 +9404,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -10033,13 +9477,6 @@ export type PresentationQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -10238,13 +9675,6 @@ export type PresentationQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -10322,13 +9752,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -10418,13 +9841,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -10525,13 +9941,6 @@ export type PresentationQueryResult = {
             blank: boolean | null;
             titleAttr: string | null;
             ariaLabel: string | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             relAttributes: Array<string> | null;
             dataAttributes: Array<{
@@ -10604,13 +10013,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -10711,13 +10113,6 @@ export type PresentationQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -10800,13 +10195,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -10910,13 +10298,6 @@ export type PresentationQueryResult = {
               email: string | null;
               telephone: string | null;
               blank: boolean | null;
-              utm: {
-                source: string | null;
-                medium: string | null;
-                campaign: string | null;
-                term: string | null;
-                content: string | null;
-              } | null;
               trackingId: string | null;
               ariaLabel: string | null;
               relAttributes: Array<string> | null;
@@ -10993,13 +10374,6 @@ export type PresentationQueryResult = {
             email: string | null;
             telephone: string | null;
             blank: boolean | null;
-            utm: {
-              source: string | null;
-              medium: string | null;
-              campaign: string | null;
-              term: string | null;
-              content: string | null;
-            } | null;
             trackingId: string | null;
             ariaLabel: string | null;
             relAttributes: Array<string> | null;
@@ -11116,13 +10490,6 @@ export type PresentationQueryResult = {
                   email: string | null;
                   telephone: string | null;
                   blank: boolean | null;
-                  utm: {
-                    source: string | null;
-                    medium: string | null;
-                    campaign: string | null;
-                    term: string | null;
-                    content: string | null;
-                  } | null;
                   trackingId: string | null;
                   ariaLabel: string | null;
                   relAttributes: Array<string> | null;
@@ -11217,13 +10584,6 @@ export type PresentationQueryResult = {
                 email: string | null;
                 telephone: string | null;
                 blank: boolean | null;
-                utm: {
-                  source: string | null;
-                  medium: string | null;
-                  campaign: string | null;
-                  term: string | null;
-                  content: string | null;
-                } | null;
                 trackingId: string | null;
                 ariaLabel: string | null;
                 relAttributes: Array<string> | null;
@@ -11258,7 +10618,7 @@ export type PresentationQueryResult = {
 
 // Source: sanity/queries/documents/site-query.ts
 // Variable: SiteQuery
-// Query: *[_type == "site"][0] {  _id,  _createdAt,  _updatedAt,  title,  altTitle,  tagline,  foundingYear,  address,  addressLocality,  addressRegion,  postalCode,  addressCountry,  latitude,  longitude,  email,  sameAs,  postCta {    ...,    content[] {      ...,      markDefs[] {        ...,        _type == 'linkWithRoute' => select(          defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },          route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }        )      }    },    cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  utm {    source,    medium,    campaign,    term,    content  },  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }  },  "founders": *[_type == "team" && founder == true && coalesce(language, "en") == "en"] | order(title asc) {  _id,  title,  "slug": slug.current,  primaryJobTitle,  secondaryJobTitle,  email,  phone,  socials,  image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  content},  seo {    ...,    metaIcon {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },    shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }  },  organizationJsonLd {    name,    legalName,    description,    logo {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },    url,    email,    telephone,    priceRange  }}
+// Query: *[_type == "site"][0] {  _id,  _createdAt,  _updatedAt,  title,  altTitle,  tagline,  foundingYear,  address,  addressLocality,  addressRegion,  postalCode,  addressCountry,  latitude,  longitude,  email,  sameAs,  postCta {    ...,    content[] {      ...,      markDefs[] {        ...,        _type == 'linkWithRoute' => select(          defined(linkType) => {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } },          route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } }        )      }    },    cta { ..., route {   _type,  title,  description,  icon,  linkType,  pageRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  eventRoute->{ _type, "slug": slug.current },  postRoute->{ _type, "slug": slug.current, "language": coalesce(language, "en") },  fileRoute { asset->{ url, originalFilename } },  route,  anchor,  link,  email,  telephone,  blank,  titleAttr,  ariaLabel,  trackingId,  relAttributes,  dataAttributes[] {    key,    value,    _key  } } }  },  "founders": *[_type == "team" && founder == true && coalesce(language, "en") == "en"] | order(title asc) {  _id,  title,  "slug": slug.current,  primaryJobTitle,  secondaryJobTitle,  email,  phone,  socials,  image {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },  content},  seo {    ...,    metaIcon {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },    shareGraphic {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } }  },  organizationJsonLd {    name,    legalName,    description,    logo {   alt,  crop { ... },  hotspot { x, y },  asset-> {    _id,    url,    metadata {      dimensions { aspectRatio, height, width },      lqip    }  } },    url,    email,    telephone,    priceRange  }}
 export type SiteQueryResult = {
   _id: string;
   _createdAt: string;
@@ -11331,13 +10691,6 @@ export type SiteQueryResult = {
         email: string | null;
         telephone: string | null;
         blank: boolean | null;
-        utm: {
-          source: string | null;
-          medium: string | null;
-          campaign: string | null;
-          term: string | null;
-          content: string | null;
-        } | null;
         trackingId: string | null;
         ariaLabel: string | null;
         relAttributes: Array<string> | null;
@@ -11411,13 +10764,6 @@ export type SiteQueryResult = {
         blank: boolean | null;
         titleAttr: string | null;
         ariaLabel: string | null;
-        utm: {
-          source: string | null;
-          medium: string | null;
-          campaign: string | null;
-          term: string | null;
-          content: string | null;
-        } | null;
         trackingId: string | null;
         relAttributes: Array<string> | null;
         dataAttributes: Array<{
