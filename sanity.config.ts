@@ -5,7 +5,7 @@
  */
 
 import {visionTool} from '@sanity/vision'
-import {defineConfig} from 'sanity'
+import {defineConfig, defineSingleton} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {codeInput} from '@sanity/code-input'
 import {defineDocuments, presentationTool} from 'sanity/presentation'
@@ -30,6 +30,36 @@ const previewOrigin =
 
 const SECTION_DOC_TYPES = new Set(['page', 'post', 'event'])
 const TRANSLATABLE_TYPES = new Set<string>(I18N_TYPES)
+
+// Every singleton document in the dataset. Registering them here gives each
+// the Studio singleton treatment: no "create new" template, no entry in the
+// default type lists, and the structure files reference them by id via
+// S.listItem().singleton(<id>). The string shorthand expands to
+// {id, documentId, schemaType} all equal to the string. The Spanish twins
+// (`<id>--es`, see .claude/rules/internationalization.md) share the English
+// schema type, so they need explicit definitions — and `language: 'es'` as
+// the initial value, because languageField defaults to 'en' and is read-only.
+const esSingleton = (base: string, schemaType: string, title: string) =>
+  defineSingleton({
+    documentId: `${base}--es`,
+    schemaType,
+    title,
+    initialValue: {language: 'es'},
+  })
+
+const singletons = [
+  'site',
+  defineSingleton({documentId: 'header', schemaType: 'navigation', title: 'Header'}),
+  defineSingleton({documentId: 'footer', schemaType: 'navigation', title: 'Footer'}),
+  esSingleton('header', 'navigation', 'Header (Español)'),
+  esSingleton('footer', 'navigation', 'Footer (Español)'),
+  'formSettings',
+  esSingleton('formSettings', 'formSettings', 'Form Settings (Español)'),
+  'postCtaSettings',
+  esSingleton('postCtaSettings', 'postCtaSettings', 'Post CTA Settings (Español)'),
+  'announcement',
+  esSingleton('announcement', 'announcement', 'Announcement (Español)'),
+]
 
 export default defineConfig({
   name: 'default',
@@ -71,6 +101,7 @@ export default defineConfig({
     visionTool({defaultApiVersion: apiVersion}),
   ],
   document: {
+    singletons,
     actions: (prev, context) => {
       const extra = [
         ...(TRANSLATABLE_TYPES.has(context.schemaType) ? [TranslateAction] : []),
@@ -78,15 +109,11 @@ export default defineConfig({
       ]
       return extra.length ? [...prev, ...extra] : prev
     },
+    // Singleton templates are suppressed by the registry above; only the Mux
+    // asset template still needs filtering out of the global "create" menu.
     newDocumentOptions: (prev, { creationContext }) => {
       if (creationContext.type === 'global') {
-        return prev.filter(
-          (template) =>
-            template.templateId !== 'mux.videoAsset' &&
-            template.templateId !== 'postCtaSettings' &&
-            template.templateId !== 'formSettings' &&
-            template.templateId !== 'site'
-        )
+        return prev.filter((template) => template.templateId !== 'mux.videoAsset')
       }
       return prev
     },
