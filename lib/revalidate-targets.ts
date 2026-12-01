@@ -68,6 +68,12 @@ export function getTargetsForDocument(body: WebhookPayload): RevalidateTarget[] 
       const path = (body as { pathname?: string }).pathname
       return [{ path: path && path.startsWith('/') ? path : '/', type: 'layout' }]
     }
+    // Off-site content: LinkedIn posts never render on the site, so a publish
+    // has nothing to bust. Returning [] avoids a site-wide layout bust on
+    // every post edit from the dashboard app.
+    case 'linkedinPost':
+    case 'linkedinSettings':
+      return []
     case 'navigation':
     case 'site':
     case 'announcement':

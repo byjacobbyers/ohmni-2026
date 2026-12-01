@@ -1,0 +1,27 @@
+{
+  "name": "ohmni-linkedin-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LinkedIn Posts dashboard app (Sanity App SDK). Draft posts, generate Signal cards, track performance.",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.0.0",
+    "@sanity/sdk": "^3.0.0",
+    "@sanity/sdk-react": "^3.0.0",
+    "@sanity/ui": "^3.3.5",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "styled-components": "^6.4.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "sanity": "^6.4.0",
+    "typescript": "^5"
+  }
+}

@@ -9,6 +9,7 @@ import Redirect from './redirect-structure'
 import Announcement from './announcement-structure'
 import SiteSettings from './site-settings-structure'
 import Navigation from './navigation-structure'
+import LinkedIn from './linkedin-structure'
 import Forms from './forms-structure'
 
 export const structure: StructureResolver = (S) =>
@@ -22,6 +23,7 @@ export const structure: StructureResolver = (S) =>
       Post(S),
       Team(S),
       Forms(S),
+      LinkedIn(S),
       Redirect(S),
       Announcement(S),
       SiteSettings(S),

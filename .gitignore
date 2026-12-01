@@ -2,6 +2,10 @@
 
 # dependencies
 /node_modules
+apps/*/node_modules
+
+# App SDK app build output
+apps/*/dist
 /.pnp
 .pnp.*
 .yarn/*
@@ -62,3 +66,8 @@ next-env.d.ts
 # Sanity TypeGen artifacts (regenerate with `pnpm typegen`)
 /schema.json
 # sanity.types.ts is committed so fetch sites stay typed without a local typegen run
+
+# Sanity CLI runtime scratch + stray builds
+.sanity/
+apps/*/.sanity/
+/dist/

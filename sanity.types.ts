@@ -703,6 +703,64 @@ export type Seo = {
   shareGraphic?: DefaultImage;
 };
 
+export type LinkedinSettings = {
+  _id: string;
+  _type: "linkedinSettings";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  displayName: string;
+  companyLine?: string;
+  avatar?: DefaultImage;
+};
+
+export type LinkedinPostReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "linkedinPost";
+};
+
+export type LinkedinPost = {
+  _id: string;
+  _type: "linkedinPost";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  status: "idea" | "inProgress" | "readyToPost" | "published";
+  format: "text" | "signal" | "image" | "video" | "carousel" | "meme" | "live";
+  funnel?: "top" | "middle" | "bottom";
+  body?: string;
+  signalCard?: {
+    heading?: SimpleText;
+    background?: "black" | "primary" | "secondary" | "site";
+  };
+  images?: Array<
+    {
+      _key: string;
+    } & DefaultImage
+  >;
+  video?: {
+    asset?: SanityFileAssetReference;
+    media?: unknown;
+    _type: "file";
+  };
+  parentIdea?: LinkedinPostReference;
+  postUrl?: string;
+  publishedDate?: string;
+  repostDate?: string;
+  impressions?: number;
+  likes?: number;
+  comments?: number;
+  engagementScore?: number;
+  qualityScore?: number;
+  ratingNotes?: string;
+  reviewed?: boolean;
+  repostCandidate?: boolean;
+  outlier?: boolean;
+};
+
 export type PostCtaSettings = {
   _id: string;
   _type: "postCtaSettings";
@@ -1261,6 +1319,9 @@ export type AllSanitySchemaTypes =
   | BannerBlock
   | Sections
   | Seo
+  | LinkedinSettings
+  | LinkedinPostReference
+  | LinkedinPost
   | PostCtaSettings
   | FormSettings
   | Form
@@ -4678,6 +4739,99 @@ export type FormSettingsQueryResult = {
     _key: string;
   }> | null;
 } | null;
+
+// Source: sanity/queries/documents/linkedin-post-query.ts
+// Variable: linkedinCardDataQuery
+// Query: {  "doc": *[_type == "linkedinPost" && _id in [$id, "drafts." + $id]] | order(_updatedAt desc) [0] {    title,    signalCard { heading, background }  },  "settings": *[_id in ["linkedinSettings", "drafts.linkedinSettings"]] | order(_updatedAt desc) [0] {    displayName,    companyLine,    avatar { ..., asset-> { _id, url } }  }}
+export type LinkedinCardDataQueryResult = {
+  doc: {
+    title: string;
+    signalCard: {
+      heading: SimpleText | null;
+      background: "black" | "primary" | "secondary" | "site" | null;
+    } | null;
+  } | null;
+  settings:
+    | {
+        displayName: null;
+        companyLine: null;
+        avatar: null;
+      }
+    | {
+        displayName: string;
+        companyLine: string | null;
+        avatar: {
+          _type: "defaultImage";
+          asset: {
+            _id: string;
+            url: string;
+          } | null;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+        } | null;
+      }
+    | null;
+};
+
+// Source: sanity/queries/documents/llms-query.ts
+// Variable: llmsIndexQuery
+// Query: {  "site": *[_type == "site"][0]{ altTitle, title, "summary": coalesce(organizationJsonLd.description, seo.metaDesc), "homeDescription": seo.metaDesc },  "nav": *[_type == "navigation" && _id in ["header", "header--es"]]{    "lang": coalesce(language, "en"),    "groups": items[]{      _type == "subNav" => { title, "items": items[]{ description, "slug": route.pageRoute->slug.current } },      _type == "route" => { "title": "", "items": [{ description, "slug": pageRoute->slug.current }] }    }  },  "pages": *[_type == "page" && defined(slug.current) && seo.noIndex != true && !(_id in path("drafts.**"))] | order(title asc){    "slug": slug.current, "language": coalesce(language, "en"), title, "description": seo.metaDesc  },  "posts": *[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))] | order(publishedAt desc){    "slug": slug.current, "language": coalesce(language, "en"), title, excerpt, publishedAt  }}
+export type LlmsIndexQueryResult = {
+  site: {
+    altTitle: string | null;
+    title: string | null;
+    summary: string | null;
+    homeDescription: string | null;
+  } | null;
+  nav: Array<{
+    lang: "en" | "es";
+    groups: Array<
+      | {
+          title: "";
+          items: Array<{
+            description: string | null;
+            slug: string | null;
+          }>;
+        }
+      | {
+          title: string;
+          items: Array<{
+            description: string | null;
+            slug: string | null;
+          }> | null;
+        }
+    > | null;
+  }>;
+  pages: Array<{
+    slug: string;
+    language: "en" | "es";
+    title: string;
+    description: string | null;
+  }>;
+  posts: Array<{
+    slug: string;
+    language: "en" | "es";
+    title: string;
+    excerpt: string | null;
+    publishedAt: string;
+  }>;
+};
+
+// Source: sanity/queries/documents/llms-query.ts
+// Variable: llmsDocumentsQuery
+// Query: {  "pages": *[_type == "page" && defined(slug.current) && seo.noIndex != true && !(_id in path("drafts.**"))]{ "slug": slug.current, "language": coalesce(language, "en") },  "posts": *[_type == "post" && defined(slug.current) && !(_id in path("drafts.**"))]{ "slug": slug.current, "language": coalesce(language, "en") }}
+export type LlmsDocumentsQueryResult = {
+  pages: Array<{
+    slug: string;
+    language: "en" | "es";
+  }>;
+  posts: Array<{
+    slug: string;
+    language: "en" | "es";
+  }>;
+};
 
 // Source: sanity/queries/documents/og-route-query.ts
 // Variable: seoOgProjection

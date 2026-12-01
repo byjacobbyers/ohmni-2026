@@ -15,6 +15,8 @@ import postCtaSettings from './documents/post-cta-settings-schema'
 import team from './documents/team-schema'
 import presentation from './documents/presentation-schema'
 import experiment from './documents/experiment-schema'
+import linkedinPost from './documents/linkedin-post-schema'
+import linkedinSettings from './documents/linkedin-settings-schema'
 
 import seo from './components/seo-schema'
 import sections from './components/page-builder-schema'
@@ -72,6 +74,8 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     form,
     formSettings,
     postCtaSettings,
+    linkedinPost,
+    linkedinSettings,
     seo,
     sections,
     bannerBlock,

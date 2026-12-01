@@ -63,6 +63,11 @@ describe('getTargetsForDocument', () => {
       { path: '/', type: 'layout' },
     ])
   })
+  it('busts nothing for off-site LinkedIn documents', () => {
+    expect(getTargetsForDocument({ _type: 'linkedinPost' })).toEqual([])
+    expect(getTargetsForDocument({ _type: 'linkedinSettings' })).toEqual([])
+  })
+
   it('busts the whole deck path for a presentation, and never the sitemap', () => {
     expect(
       getTargetsForDocument({ _type: 'presentation', slug: { current: 'ohmni-system' } })

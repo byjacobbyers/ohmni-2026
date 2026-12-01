@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Agent worktrees are separate checkouts; linting them double-reports everything.
     ".claude/**",
+    // App SDK app build output (apps/* lint via their own tooling; dist is minified bundles).
+    "apps/*/dist/**",
   ]),
   {
     // Vendored WebGL/canvas sources pulled from the reactbits registry

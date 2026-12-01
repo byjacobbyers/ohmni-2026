@@ -26,9 +26,37 @@ function isPortableTextBlocks(value: unknown): value is PtBlock[] {
   return Array.isArray(value) && value.some((b) => b && typeof b === 'object' && (b as PtBlock)._type === 'block')
 }
 
+export type OgTypeScale = 'og' | 'signal'
+
 /** OG type scale (Satori): 1.5× base sizes for 1200×630 cards */
-function blockStyle(style: string | undefined, color: string): CSSProperties {
+function blockStyle(style: string | undefined, color: string, scale: OgTypeScale = 'og'): CSSProperties {
   const gap: CSSProperties = { marginBottom: 21 }
+  // Signal cards (1080×1350) read as one bold statement: plain paragraphs
+  // render heavy and large, matching the Signals template.
+  if (scale === 'signal') {
+    switch (style) {
+      case 'small':
+        return { ...gap, fontSize: 44, fontWeight: 400, lineHeight: 1.3, color }
+      case 'large':
+      case 'display':
+      case 'h1':
+        return { ...gap, fontSize: 82, fontWeight: 700, lineHeight: 1.12, color }
+      case 'blockquote':
+        return {
+          ...gap,
+          fontSize: 52,
+          fontWeight: 400,
+          fontStyle: 'italic',
+          lineHeight: 1.24,
+          color,
+          opacity: 0.92,
+          borderLeft: `6px solid rgba(255,255,255,0.45)`,
+          paddingLeft: 24,
+        }
+      default:
+        return { ...gap, fontSize: 68, fontWeight: 700, lineHeight: 1.22, color }
+    }
+  }
   switch (style) {
     case 'display':
       return { ...gap, fontSize: 81, fontWeight: 700, lineHeight: 1.06, color }
@@ -65,7 +93,8 @@ function applyMarks(
   text: string,
   marks: string[] | undefined,
   markDefs: PtMarkDef[] | undefined,
-  color: string
+  color: string,
+  highlightColor: string = OG_BRAND_PRIMARY
 ): ReactNode {
   const cleaned = cleanStega(text)
   if (!cleaned) return null
@@ -79,7 +108,7 @@ function applyMarks(
       node = <span style={{ fontStyle: 'italic' }}>{node}</span>
     } else if (mark === 'highlight') {
       node = (
-        <span style={{ color: OG_BRAND_PRIMARY, backgroundColor: 'transparent' }}>{node}</span>
+        <span style={{ color: highlightColor, backgroundColor: 'transparent' }}>{node}</span>
       )
     } else {
       const def = markDefs?.find((d) => d._key === mark)
@@ -91,8 +120,21 @@ function applyMarks(
   return node
 }
 
-function renderBlock(block: PtBlock, color: string, budget: { left: number }): ReactNode {
+function renderBlock(
+  block: PtBlock,
+  color: string,
+  budget: { left: number },
+  scale: OgTypeScale,
+  highlightColor?: string
+): ReactNode {
   if (block._type !== 'block' || !block.children?.length) return null
+
+  const style = blockStyle(block.style, color, scale)
+  // Satori wraps whole flex items, so a styled span would break to its own
+  // line. Signal statements need a highlighted phrase to continue mid-line,
+  // which means one flex item per WORD with the word gap as margin.
+  const perWord = scale === 'signal'
+  const wordGap = Math.round((typeof style.fontSize === 'number' ? style.fontSize : 48) * 0.27)
 
   const parts: ReactNode[] = []
   for (const child of block.children) {
@@ -105,15 +147,29 @@ function renderBlock(block: PtBlock, color: string, budget: { left: number }): R
     } else {
       budget.left -= segment.length
     }
-    const el = applyMarks(segment, child.marks, block.markDefs, color)
-    if (el != null) parts.push(<span key={parts.length}>{el}</span>)
+    if (perWord) {
+      for (const word of segment.split(/\s+/)) {
+        if (!word) continue
+        const el = applyMarks(word, child.marks, block.markDefs, color, highlightColor)
+        if (el != null) {
+          parts.push(
+            <span key={parts.length} style={{ marginRight: wordGap }}>
+              {el}
+            </span>
+          )
+        }
+      }
+    } else {
+      const el = applyMarks(segment, child.marks, block.markDefs, color, highlightColor)
+      if (el != null) parts.push(<span key={parts.length}>{el}</span>)
+    }
     if (budget.left <= 0) break
   }
 
   if (parts.length === 0) return null
 
   const rowStyle: CSSProperties = {
-    ...blockStyle(block.style, color),
+    ...style,
     display: 'flex',
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -133,16 +189,16 @@ function renderBlock(block: PtBlock, color: string, budget: { left: number }): R
  */
 export function renderSimpleTextForOg(
   content: unknown,
-  options: { color: string; maxChars?: number }
+  options: { color: string; maxChars?: number; scale?: OgTypeScale; highlightColor?: string }
 ): ReactNode {
-  const { color, maxChars = 150 } = options
+  const { color, maxChars = 150, scale = 'og', highlightColor } = options
   if (!isPortableTextBlocks(content)) return null
 
   const budget = { left: maxChars }
   const blocks: ReactNode[] = []
   for (const block of content as PtBlock[]) {
     if (budget.left <= 0) break
-    const node = renderBlock(block, color, budget)
+    const node = renderBlock(block, color, budget, scale, highlightColor)
     if (node) blocks.push(node)
   }
 

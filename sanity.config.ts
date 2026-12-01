@@ -85,6 +85,7 @@ export default defineConfig({
             template.templateId !== 'mux.videoAsset' &&
             template.templateId !== 'postCtaSettings' &&
             template.templateId !== 'formSettings' &&
+            template.templateId !== 'linkedinSettings' &&
             template.templateId !== 'site'
         )
       }
