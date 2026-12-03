@@ -59,16 +59,6 @@ export const Statement: React.FC<StatementProps> = ({
   const {fps, durationInFrames} = useVideoConfig()
   const words = toWords(statement, highlight)
 
-  const kickerOpacity = interpolate(frame, [0, 12], [0, 1], {
-    extrapolateRight: 'clamp',
-  })
-  const outro = interpolate(
-    frame,
-    [durationInFrames - 15, durationInFrames - 3],
-    [1, 0],
-    {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
-  )
-
   return (
     <AbsoluteFill
       style={{
@@ -76,7 +66,12 @@ export const Statement: React.FC<StatementProps> = ({
         fontFamily,
         justifyContent: 'center',
         padding: 96,
-        opacity: outro,
+        opacity: interpolate(
+          frame,
+          [durationInFrames - 0.5 * fps, durationInFrames - 0.1 * fps],
+          [1, 0],
+          {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
+        ),
       }}
     >
       <div
@@ -87,7 +82,10 @@ export const Statement: React.FC<StatementProps> = ({
           letterSpacing: '0.12em',
           textTransform: 'uppercase',
           marginBottom: 48,
-          opacity: kickerOpacity,
+          opacity: interpolate(frame, [0, 0.4 * fps], [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          }),
         }}
       >
         {kicker}
@@ -120,7 +118,7 @@ export const Statement: React.FC<StatementProps> = ({
                   ? brandPalette.primary
                   : brandPalette.foreground,
                 opacity: progress,
-                transform: `translateY(${(1 - progress) * 24}px)`,
+                translate: `0 ${(1 - progress) * 24}px`,
               }}
             >
               {word.text}
@@ -137,7 +135,7 @@ export const Statement: React.FC<StatementProps> = ({
           height: 8,
           backgroundColor: brandPalette.primary,
           transformOrigin: 'left',
-          transform: `scaleX(${spring({frame: frame - 20, fps, config: {damping: 200}})})`,
+          scale: `${spring({frame: frame - 20, fps, config: {damping: 200}})} 1`,
         }}
       />
     </AbsoluteFill>
