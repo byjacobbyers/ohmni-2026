@@ -51,7 +51,7 @@ them). All have working defaults in `src/config.ts`:
 | --- | --- |
 | `SANITY_APP_PROJECT_ID` | `cekzwx7i` |
 | `SANITY_APP_DATASET` | `production` |
-| `SANITY_APP_SITE_URL` | `https://www.ohmni.com` |
+| `SANITY_APP_SITE_URL` | `https://www.ohmni.tech` |
 | `SANITY_APP_STUDIO_URL` | `<site>/studio` |
 
 ## Gotchas

@@ -8,7 +8,7 @@ export const PROJECT_ID = process.env.SANITY_APP_PROJECT_ID || 'cekzwx7i'
 export const DATASET = process.env.SANITY_APP_DATASET || 'production'
 
 /** Next site that serves /api/og/linkedin (the Signal card renderer). */
-export const SITE_URL = (process.env.SANITY_APP_SITE_URL || 'https://www.ohmni.com').replace(
+export const SITE_URL = (process.env.SANITY_APP_SITE_URL || 'https://www.ohmni.tech').replace(
   /\/+$/,
   ''
 )
