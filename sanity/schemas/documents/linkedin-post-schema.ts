@@ -190,6 +190,15 @@ export default defineType({
       group: 'tracking',
     }),
     defineField({
+      title: 'Boosted (paid reach)',
+      name: 'boosted',
+      type: 'boolean',
+      description:
+        'Impressions include paid distribution. Boosted posts are shown separately and left out of the organic baselines in the dashboard.',
+      initialValue: false,
+      group: 'tracking',
+    }),
+    defineField({
       title: 'Likes',
       name: 'likes',
       type: 'number',

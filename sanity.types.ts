@@ -751,6 +751,7 @@ export type LinkedinPost = {
   publishedDate?: string;
   repostDate?: string;
   impressions?: number;
+  boosted?: boolean;
   likes?: number;
   comments?: number;
   engagementScore?: number;

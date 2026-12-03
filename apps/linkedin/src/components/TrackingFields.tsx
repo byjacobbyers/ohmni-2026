@@ -31,6 +31,12 @@ export function TrackingFields({ handle }: { handle: DocumentHandle }) {
           <NumberField handle={handle} path="likes" label="Likes" min={0} />
           <NumberField handle={handle} path="comments" label="Comments" min={0} />
         </Grid>
+        <BooleanField
+          handle={handle}
+          path="boosted"
+          label="Boosted (paid reach)"
+          description="Impressions include paid distribution — kept out of the organic baselines"
+        />
         <Grid columns={2} gap={3}>
           <NumberField
             handle={handle}

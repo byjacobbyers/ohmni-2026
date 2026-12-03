@@ -36,15 +36,16 @@ export type Row = {
   format: string | null
   engagementScore: number | null
   qualityScore: number | null
+  boosted: boolean | null
 }
 
 const QUERY = `*[_type == "${DOCUMENT_TYPE}" && status == "published" && defined(publishedDate)] | order(publishedDate asc) {
   _id, title, publishedDate, impressions, likes, comments, pillar, format,
-  engagementScore, qualityScore
+  engagementScore, qualityScore, boosted
 }`
 
 const SERIES = '#3265fd' // brand primary; passes contrast on light + dark surfaces
-const SERIES_HOVER = '#5d86fd'
+const BOOSTED = '#98a1b3' // de-emphasis gray: paid reach is context, organic is the story
 const INK = 'var(--card-fg-color)'
 const INK_MUTED = 'var(--card-muted-fg-color)'
 const GRID = 'var(--card-border-color)'
@@ -298,7 +299,7 @@ function TimelineChart({
           const y = yOf(v)
           const h = pad.top + innerH - y
           if (v <= 0) return null
-          const fill = hoverIndex === i ? SERIES_HOVER : SERIES
+          const fill = row.boosted ? BOOSTED : SERIES
           return (
             <Fragment key={row._id}>
               {/* rounded data-end, square baseline */}
@@ -310,6 +311,7 @@ function TimelineChart({
                     Q ${x + barW} ${y} ${x + barW} ${y + 4}
                     L ${x + barW} ${pad.top + innerH} Z`}
                 fill={fill}
+                style={hoverIndex === i ? { filter: 'brightness(1.18)' } : undefined}
               />
               {clipped ? (
                 <>
@@ -463,33 +465,44 @@ export function PerformancePanels({
   const [commentsTooltip, setCommentsTooltip] = useState<TooltipState>(null)
 
   const stats = useMemo(() => {
-    const impressions = rows.map((row) => row.impressions ?? 0)
-    const baseline = median(impressions.slice(-BASELINE_WINDOW))
+    // Paid reach is context, not signal: every baseline is organic-only.
+    const organic = rows.filter((row) => !row.boosted)
+    const organicImpressions = organic.map((row) => row.impressions ?? 0)
+    const baseline = median(organicImpressions.slice(-BASELINE_WINDOW))
     const trailing = rows.map((_, i) => {
-      const windowValues = impressions.slice(Math.max(0, i - TRAILING_WINDOW), i)
+      const windowValues = rows
+        .slice(0, i)
+        .filter((row) => !row.boosted)
+        .map((row) => row.impressions ?? 0)
+        .slice(-TRAILING_WINDOW)
       return windowValues.length >= 3 ? median(windowValues) : NaN
     })
     // Clip the y-axis where a runaway outlier would flatten everything else:
     // use a nice ceiling over the 92nd percentile, but only when the max is
     // far above it. Clipped bars print their true value.
+    const impressions = rows.map((row) => row.impressions ?? 0)
     const sorted = [...impressions].sort((a, b) => a - b)
     const p92 = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.92))] || 0
     const clipCandidate = niceCeil(p92)
     const maxImpressions = Math.max(0, ...impressions)
     const clipValue = maxImpressions > clipCandidate * 2 ? clipCandidate : undefined
-    const commentCounts = rows.map((row) => row.comments ?? 0)
+    const commentCounts = organic.map((row) => row.comments ?? 0)
     return {
+      organicCount: organic.length,
       baseline,
       trailing,
       clipValue,
       medianComments: median(commentCounts),
-      totalComments: commentCounts.reduce((a, b) => a + b, 0),
+      totalComments: rows.reduce((sum, row) => sum + (row.comments ?? 0), 0),
+      hasBoosted: organic.length < rows.length,
     }
   }, [rows])
 
+  const organicRows = useMemo(() => rows.filter((row) => !row.boosted), [rows])
+
   const byPillar = useMemo(() => {
     return PILLARS.map((pillar) => {
-      const group = rows.filter((row) => row.pillar === pillar.value)
+      const group = organicRows.filter((row) => row.pillar === pillar.value)
       return {
         label: pillar.title,
         count: group.length,
@@ -498,13 +511,13 @@ export function PerformancePanels({
     })
       .filter((item) => item.count > 0)
       .sort((a, b) => b.value - a.value)
-  }, [rows])
+  }, [organicRows])
 
   const byFormat = useMemo(() => {
-    const formats = [...new Set(rows.map((row) => row.format || 'text'))]
+    const formats = [...new Set(organicRows.map((row) => row.format || 'text'))]
     return formats
       .map((format) => {
-        const group = rows.filter((row) => (row.format || 'text') === format)
+        const group = organicRows.filter((row) => (row.format || 'text') === format)
         return {
           label: formatTitle(format),
           count: group.length,
@@ -512,7 +525,7 @@ export function PerformancePanels({
         }
       })
       .sort((a, b) => b.value - a.value)
-  }, [rows])
+  }, [organicRows])
 
   const ranked = useMemo(
     () => [...rows].sort((a, b) => (b.impressions ?? 0) - (a.impressions ?? 0)),
@@ -537,7 +550,7 @@ export function PerformancePanels({
           <StatTile
             label="Baseline impressions"
             value={fmt(stats.baseline)}
-            note={`Median of the last ${Math.min(BASELINE_WINDOW, rows.length)} posts`}
+            note={`Median of the last ${Math.min(BASELINE_WINDOW, stats.organicCount)} organic posts`}
           />
           <StatTile
             label="Outlier bar"
@@ -558,11 +571,14 @@ export function PerformancePanels({
                 Impressions per post
               </Text>
               <Flex gap={3}>
-                <LegendKey kind="rect" color={SERIES} label="Impressions" />
+                <LegendKey kind="rect" color={SERIES} label="Organic" />
+                {stats.hasBoosted ? (
+                  <LegendKey kind="rect" color={BOOSTED} label="Boosted (paid)" />
+                ) : null}
                 <LegendKey
                   kind="line"
                   color={INK_MUTED}
-                  label={`Trailing median (prev ${TRAILING_WINDOW})`}
+                  label={`Trailing organic median (prev ${TRAILING_WINDOW})`}
                 />
               </Flex>
             </Flex>
@@ -622,17 +638,27 @@ export function PerformancePanels({
         <Grid columns={[1, 1, 2]} gap={3}>
           <Card padding={4} radius={2} border>
             <Stack space={4}>
-              <Text size={1} weight="semibold">
-                Median impressions by pillar
-              </Text>
+              <Stack space={2}>
+                <Text size={1} weight="semibold">
+                  Median impressions by pillar
+                </Text>
+                <Text size={0} muted>
+                  Organic posts only
+                </Text>
+              </Stack>
               <RankedBars items={byPillar} />
             </Stack>
           </Card>
           <Card padding={4} radius={2} border>
             <Stack space={4}>
-              <Text size={1} weight="semibold">
-                Median impressions by format
-              </Text>
+              <Stack space={2}>
+                <Text size={1} weight="semibold">
+                  Median impressions by format
+                </Text>
+                <Text size={0} muted>
+                  Organic posts only
+                </Text>
+              </Stack>
               <RankedBars items={byFormat} />
             </Stack>
           </Card>
@@ -690,6 +716,9 @@ export function PerformancePanels({
                       }}
                     >
                       {row.title || 'Untitled post'}
+                      {row.boosted ? (
+                        <span style={{ color: 'var(--card-muted-fg-color)' }}> · Boosted</span>
+                      ) : null}
                     </td>
                     <td style={cellStyle(false)}>{row.publishedDate}</td>
                     <td style={cellStyle(false)}>
