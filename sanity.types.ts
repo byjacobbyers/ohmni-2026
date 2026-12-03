@@ -730,7 +730,7 @@ export type LinkedinPost = {
   title: string;
   status: "idea" | "inProgress" | "readyToPost" | "published";
   format: "text" | "signal" | "image" | "video" | "carousel" | "meme" | "live";
-  funnel?: "top" | "middle" | "bottom";
+  pillar?: "personal" | "insight" | "offer";
   body?: string;
   signalCard?: {
     heading?: SimpleText;
@@ -1067,6 +1067,44 @@ export type SanityImageHotspot = {
   width: number;
 };
 
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
+};
+
 export type MuxVideoAsset = {
   _id: string;
   _type: "mux.videoAsset";
@@ -1345,6 +1383,8 @@ export type AllSanitySchemaTypes =
   | MuxVideo
   | SanityImageCrop
   | SanityImageHotspot
+  | SanityReleaseMetadata
+  | SystemRelease
   | MuxVideoAsset
   | MuxAssetData
   | MuxMasterFile

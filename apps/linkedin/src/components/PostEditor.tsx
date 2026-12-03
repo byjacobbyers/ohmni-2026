@@ -25,7 +25,7 @@ import { TrashIcon } from '@sanity/icons/Trash'
 import type { ChangeEvent } from 'react'
 import {
   FORMATS,
-  FUNNELS,
+  PILLARS,
   HOOK_CHARS,
   MAX_CHARS,
   STATUSES,
@@ -230,9 +230,9 @@ export function PostEditor({
             <SelectField handle={handle} path="format" label="Format" options={FORMATS} />
             <SelectField
               handle={handle}
-              path="funnel"
-              label="Funnel"
-              options={FUNNELS}
+              path="pillar"
+              label="Pillar"
+              options={PILLARS}
               allowEmpty
             />
           </Grid>

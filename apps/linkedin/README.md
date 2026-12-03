@@ -7,7 +7,7 @@ What it does:
 
 - **Pipeline** — posts grouped by status (Idea → In Progress → Ready To Post →
   Published), create/delete, publish.
-- **Editor** — title, status, format, funnel, post body with the 3,000-char
+- **Editor** — title, status, format, pillar, post body with the 3,000-char
   limit and ~210-char "…see more" fold, copy-to-clipboard.
 - **Signal cards** — edit the statement as plain text (`==phrase==` =
   brand-blue highlight), pick a background, see the live 1080×1350 render from

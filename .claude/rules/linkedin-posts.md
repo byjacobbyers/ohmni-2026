@@ -9,7 +9,8 @@ integration; do not add one without being asked.
 - `linkedinPost` (`sanity/schemas/documents/linkedin-post-schema.ts`) mirrors
   the old Notion Post Database: status pipeline (idea → inProgress →
   readyToPost → published), format (text / signal / image / video / carousel /
-  meme / live), funnel, plain-text `body` (3,000-char LinkedIn limit, ~210-char
+  meme / live), pillar (personal / insight / offer — content pillars, not a
+  sales funnel), plain-text `body` (3,000-char LinkedIn limit, ~210-char
   "…see more" fold), then tracking fields (metrics, quality/engagement scores,
   repost flags) and `parentIdea` for repost lineage.
 - `linkedinSettings` is a singleton (registered in `document.singletons` in

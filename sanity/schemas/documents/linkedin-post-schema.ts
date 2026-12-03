@@ -4,7 +4,7 @@ import SignalCardInput from '../inputs/signal-card-input'
 
 /**
  * A LinkedIn post, drafted in Sanity and posted manually (v1). Mirrors the
- * Notion "Post Database" workflow: status pipeline, format, funnel, then
+ * Notion "Post Database" workflow: status pipeline, format, pillar, then
  * post-publish tracking (metrics, quality rating, repost lineage).
  *
  * Off-site content: no route, no sections, no i18n. The generated Signal card
@@ -73,14 +73,16 @@ export default defineType({
       group: 'content',
     }),
     defineField({
-      title: 'Funnel',
-      name: 'funnel',
+      title: 'Pillar',
+      name: 'pillar',
       type: 'string',
+      description:
+        'What kind of post this is: Personal (life, broad relatability), Insight (business/technical expertise), Offer (direct pitch).',
       options: {
         list: [
-          { title: 'Top', value: 'top' },
-          { title: 'Middle', value: 'middle' },
-          { title: 'Bottom', value: 'bottom' },
+          { title: 'Personal', value: 'personal' },
+          { title: 'Insight', value: 'insight' },
+          { title: 'Offer', value: 'offer' },
         ],
         layout: 'radio',
         direction: 'horizontal',

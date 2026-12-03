@@ -19,10 +19,10 @@ export const FORMATS = [
   { title: 'Live', value: 'live' },
 ] as const
 
-export const FUNNELS = [
-  { title: 'Top', value: 'top' },
-  { title: 'Middle', value: 'middle' },
-  { title: 'Bottom', value: 'bottom' },
+export const PILLARS = [
+  { title: 'Personal', value: 'personal' },
+  { title: 'Insight', value: 'insight' },
+  { title: 'Offer', value: 'offer' },
 ] as const
 
 /** LinkedIn truncates the feed preview around here ("…see more"). */
