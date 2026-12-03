@@ -21,9 +21,20 @@ export const STUDIO_URL = (process.env.SANITY_APP_STUDIO_URL || `${SITE_URL}/stu
   ''
 )
 
-export function studioEditUrl(documentId: string, documentType: string): string {
+/** Status values that exist as pane ids in sanity/structure/linkedin-structure.ts. */
+const STRUCTURE_STATUS_IDS = new Set(['idea', 'inProgress', 'readyToPost', 'published'])
+
+export function studioEditUrl(
+  documentId: string,
+  documentType: string,
+  status?: string | null
+): string {
   const id = documentId.replace(/^drafts\./, '')
-  // No trailing slash: the embedded studio serves slashed URLs verbatim, and a
-  // slash after the last intent param can keep the router from matching the type.
+  // Prefer a direct structure pane path (LinkedIn → status list → document):
+  // it routes deterministically, unlike /intent/ URLs, which rely on the
+  // studio's intent resolver finding a pane and have not resolved reliably here.
+  if (documentType === 'linkedinPost' && status && STRUCTURE_STATUS_IDS.has(status)) {
+    return `${STUDIO_URL}/structure/linkedin;${status};${encodeURIComponent(id)}`
+  }
   return `${STUDIO_URL}/intent/edit/id=${encodeURIComponent(id)};type=${encodeURIComponent(documentType)}`
 }

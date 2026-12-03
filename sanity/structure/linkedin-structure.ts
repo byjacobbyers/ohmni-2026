@@ -18,18 +18,23 @@ const STATUS_ICONS: Record<string, ComponentType> = {
   published: CheckmarkCircleIcon,
 }
 
+// The ids below are part of the dashboard app's deep-link URLs
+// (apps/linkedin studioEditUrl): /studio/structure/linkedin;<status>;<docId>.
 export default function LinkedIn(S: StructureBuilder) {
   return S.listItem()
+    .id('linkedin')
     .title('LinkedIn')
     .icon(ThLargeIcon)
     .child(
       S.list()
+        .id('linkedin')
         .title('LinkedIn')
         .items([
           S.listItem().singleton('linkedinSettings').title('LinkedIn Settings').icon(UserIcon),
           S.divider(),
           ...LINKEDIN_STATUSES.map((status) =>
             S.listItem()
+              .id(status.value)
               .title(status.title)
               .icon(STATUS_ICONS[status.value] ?? ThLargeIcon)
               .child(
@@ -44,6 +49,7 @@ export default function LinkedIn(S: StructureBuilder) {
           ),
           S.divider(),
           S.listItem()
+            .id('repostCandidates')
             .title('Repost Candidates')
             .icon(StarIcon)
             .child(
@@ -55,6 +61,7 @@ export default function LinkedIn(S: StructureBuilder) {
                 .defaultOrdering([{ field: 'engagementScore', direction: 'desc' }])
             ),
           S.listItem()
+            .id('allPosts')
             .title('All Posts')
             .icon(ThLargeIcon)
             .child(

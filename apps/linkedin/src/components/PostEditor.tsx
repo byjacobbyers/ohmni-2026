@@ -333,6 +333,7 @@ export function PostEditor({
   const apply = useApplyDocumentActions()
   const toast = useToast()
   const [busy, setBusy] = useState<'publish' | 'delete' | null>(null)
+  const { data: status } = useDocument<string | null>({ ...handle, path: 'status' })
 
   async function handlePublish() {
     setBusy('publish')
@@ -387,7 +388,7 @@ export function PostEditor({
               padding={2}
               mode="ghost"
               as="a"
-              href={studioEditUrl(handle.documentId, handle.documentType)}
+              href={studioEditUrl(handle.documentId, handle.documentType, status)}
               target="_blank"
               rel="noreferrer"
             />
