@@ -337,7 +337,10 @@ export function PostEditor({
   async function handlePublish() {
     setBusy('publish')
     try {
-      await apply(publishDocument(handle))
+      // apply() resolves with the optimistic local result; submitted() is the
+      // server outcome — without awaiting it, a reverted transaction looks like success.
+      const result = await apply(publishDocument(handle))
+      await result.submitted()
       toast.push({
         status: 'success',
         title: 'Post published',
@@ -358,7 +361,8 @@ export function PostEditor({
     if (!window.confirm('Delete this post? This cannot be undone.')) return
     setBusy('delete')
     try {
-      await apply(deleteDocument(handle))
+      const result = await apply(deleteDocument(handle))
+      await result.submitted()
       toast.push({ status: 'success', title: 'Post deleted' })
       onDeleted()
     } catch (err) {
