@@ -9,16 +9,8 @@ export default function Announcement(S: StructureBuilder) {
       S.list()
         .title('Announcement')
         .items([
-          S.listItem()
-            .title('English')
-            .icon(BoltIcon)
-            .child(S.editor().id('announcement').schemaType('announcement').documentId('announcement')),
-          S.listItem()
-            .title('Español')
-            .icon(BoltIcon)
-            .child(
-              S.editor().id('announcement--es').schemaType('announcement').documentId('announcement--es')
-            ),
+          S.listItem().singleton('announcement').title('English').icon(BoltIcon),
+          S.listItem().singleton('announcement--es').title('Español').icon(BoltIcon),
         ])
     )
 }

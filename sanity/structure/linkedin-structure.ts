@@ -26,16 +26,7 @@ export default function LinkedIn(S: StructureBuilder) {
       S.list()
         .title('LinkedIn')
         .items([
-          S.listItem()
-            .title('LinkedIn Settings')
-            .icon(UserIcon)
-            .child(
-              S.editor()
-                .id('linkedinSettings')
-                .schemaType('linkedinSettings')
-                .documentId('linkedinSettings')
-                .title('LinkedIn Settings')
-            ),
+          S.listItem().singleton('linkedinSettings').title('LinkedIn Settings').icon(UserIcon),
           S.divider(),
           ...LINKEDIN_STATUSES.map((status) =>
             S.listItem()

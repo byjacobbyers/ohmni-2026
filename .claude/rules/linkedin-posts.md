@@ -12,7 +12,8 @@ integration; do not add one without being asked.
   meme / live), funnel, plain-text `body` (3,000-char LinkedIn limit, ~210-char
   "…see more" fold), then tracking fields (metrics, quality/engagement scores,
   repost flags) and `parentIdea` for repost lineage.
-- `linkedinSettings` is a singleton (classic `S.editor()` pattern): the author
+- `linkedinSettings` is a singleton (registered in `document.singletons` in
+  `sanity.config.ts`, surfaced via `S.listItem().singleton(...)`): the author
   header on generated Signal cards — avatar, display name, company line.
 - **Off-site content**: no route, no page-builder sections, no i18n, no llms
   serializer case, and `getTargetsForDocument` returns `[]` for both types on
