@@ -1,0 +1,26 @@
+{
+  "name": "ohmni-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remotion videos (branded motion graphics). Studio for previewing, CLI for rendering MP4s.",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render",
+    "still": "remotion still",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/zod-types": "4.0.548",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "remotion": "4.0.548",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

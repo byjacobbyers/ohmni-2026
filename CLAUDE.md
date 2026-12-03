@@ -16,6 +16,7 @@ Project instructions are split under [`.claude/rules/`](.claude/rules/). Claude 
 | `experiments.md` | A/B on pages: experiment docs, edge cookie, variant hygiene |
 | `branded-documents.md` | Emails, PDFs, invoices — brand palette, not site Tailwind |
 | `linkedin-posts.md` | LinkedIn posts: `linkedinPost` docs, Signal cards, the dashboard app in `apps/linkedin` |
+| `videos.md` | Remotion videos in `apps/video`: brand palette, composition conventions, render commands |
 | `ai-readability.md` | llms.txt, `.md` twins, the dynamic-for-measurement rule, the serializer gate |
 | `internationalization.md` | Spanish at `/es`, same slug, `<id>--es` twins, fallback and hreflang rules |
 

@@ -71,3 +71,6 @@ next-env.d.ts
 .sanity/
 apps/*/.sanity/
 /dist/
+
+# Remotion render output
+apps/video/out/
