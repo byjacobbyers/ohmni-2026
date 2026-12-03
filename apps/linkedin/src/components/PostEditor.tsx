@@ -17,6 +17,7 @@ import {
   Text,
   TextArea,
   TextInput,
+  useToast,
 } from '@sanity/ui'
 import { CopyIcon } from '@sanity/icons/Copy'
 import { LaunchIcon } from '@sanity/icons/Launch'
@@ -31,6 +32,7 @@ import {
   STATUSES,
 } from '../lib/post-constants'
 import { studioEditUrl } from '../config'
+import { fileUrlFromRef, imagePreviewUrlFromRef } from '../lib/image-url'
 import { SelectField } from './fields'
 import { SignalCardEditor } from './SignalCardEditor'
 import { LinkedInPreview } from './LinkedInPreview'
@@ -138,6 +140,67 @@ function BodyField({ handle }: { handle: DocumentHandle }) {
   )
 }
 
+function MediaSection({ handle, format }: { handle: DocumentHandle; format: string }) {
+  const { data: images } = useDocument<
+    { _key: string; alt?: string; asset?: { _ref?: string } }[] | null
+  >({ ...handle, path: 'images' })
+  const { data: video } = useDocument<{ asset?: { _ref?: string } } | null>({
+    ...handle,
+    path: 'video',
+  })
+
+  const imageUrls = (images || [])
+    .map((image) => ({
+      key: image._key,
+      alt: image.alt || '',
+      url: imagePreviewUrlFromRef(image.asset?._ref, 640),
+    }))
+    .filter((image) => image.url)
+  const videoUrl = format === 'video' ? fileUrlFromRef(video?.asset?._ref) : null
+  const hasMedia = imageUrls.length > 0 || Boolean(videoUrl)
+
+  return (
+    <Card padding={3} radius={2} border tone={hasMedia ? 'default' : 'caution'}>
+      <Stack space={3}>
+        <Text size={1} weight="medium">
+          {format === 'video' ? 'Video' : 'Image(s)'}
+        </Text>
+        {imageUrls.length > 0 ? (
+          <Flex gap={2} wrap="wrap">
+            {imageUrls.map((image) => (
+              <img
+                key={image.key}
+                src={image.url || undefined}
+                alt={image.alt}
+                style={{
+                  maxWidth: imageUrls.length > 1 ? 150 : 310,
+                  maxHeight: 310,
+                  borderRadius: 3,
+                  display: 'block',
+                  border: '1px solid var(--card-border-color)',
+                }}
+              />
+            ))}
+          </Flex>
+        ) : null}
+        {videoUrl ? (
+          <video
+            controls
+            preload="metadata"
+            src={videoUrl}
+            style={{ maxWidth: 310, borderRadius: 3, display: 'block' }}
+          />
+        ) : null}
+        <Text size={0} muted>
+          {hasMedia
+            ? 'To replace or add media, use Open in Studio above — the app does not upload files.'
+            : `No ${format === 'video' ? 'video' : 'image'} attached yet. Upload it in Studio (Open in Studio, above); everything else edits fine right here.`}
+        </Text>
+      </Stack>
+    </Card>
+  )
+}
+
 function FormatAwareSections({ handle }: { handle: DocumentHandle }) {
   const { data: format } = useDocument<string | null>({ ...handle, path: 'format' })
   const { data: title } = useDocument<string | null>({ ...handle, path: 'title' })
@@ -146,14 +209,7 @@ function FormatAwareSections({ handle }: { handle: DocumentHandle }) {
     return <SignalCardEditor handle={handle} title={title || ''} />
   }
   if (format === 'image' || format === 'carousel' || format === 'meme' || format === 'video') {
-    return (
-      <Card padding={3} radius={2} border tone="caution">
-        <Text size={1} muted>
-          Upload {format === 'video' ? 'the video' : 'image(s)'} on this post in Studio (Open in
-          Studio, above). Everything else edits fine right here.
-        </Text>
-      </Card>
-    )
+    return <MediaSection handle={handle} format={format} />
   }
   return null
 }
@@ -166,12 +222,24 @@ export function PostEditor({
   onDeleted: () => void
 }) {
   const apply = useApplyDocumentActions()
+  const toast = useToast()
   const [busy, setBusy] = useState<'publish' | 'delete' | null>(null)
 
   async function handlePublish() {
     setBusy('publish')
     try {
       await apply(publishDocument(handle))
+      toast.push({
+        status: 'success',
+        title: 'Post published',
+        description: 'The live document now matches your edits.',
+      })
+    } catch (err) {
+      toast.push({
+        status: 'error',
+        title: 'Publish failed',
+        description: err instanceof Error ? err.message : String(err),
+      })
     } finally {
       setBusy(null)
     }
@@ -182,8 +250,14 @@ export function PostEditor({
     setBusy('delete')
     try {
       await apply(deleteDocument(handle))
+      toast.push({ status: 'success', title: 'Post deleted' })
       onDeleted()
-    } finally {
+    } catch (err) {
+      toast.push({
+        status: 'error',
+        title: 'Delete failed',
+        description: err instanceof Error ? err.message : String(err),
+      })
       setBusy(null)
     }
   }

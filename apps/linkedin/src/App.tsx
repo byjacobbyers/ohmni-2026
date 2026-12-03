@@ -1,7 +1,7 @@
 import { Suspense, useState } from 'react'
 import type { SanityConfig } from '@sanity/sdk'
 import { SanityApp, type DocumentHandle } from '@sanity/sdk-react'
-import { Card, Flex, Spinner, Tab, TabList, Text, ThemeProvider } from '@sanity/ui'
+import { Card, Flex, Spinner, Tab, TabList, Text, ThemeProvider, ToastProvider } from '@sanity/ui'
 import { buildTheme } from '@sanity/ui/theme'
 import { PROJECT_ID, DATASET } from './config'
 import { DOCUMENT_TYPE } from './lib/post-constants'
@@ -42,6 +42,7 @@ export default function App() {
 
   return (
     <ThemeProvider theme={theme}>
+      <ToastProvider zOffset={9000}>
       <SanityApp config={config} fallback={<Loading label="Connecting to Sanity…" />}>
         <Flex direction="column" style={{ height: '100vh', overflow: 'hidden' }}>
           <Card borderBottom padding={2} style={{ flexShrink: 0 }}>
@@ -102,6 +103,7 @@ export default function App() {
           )}
         </Flex>
       </SanityApp>
+      </ToastProvider>
     </ThemeProvider>
   )
 }

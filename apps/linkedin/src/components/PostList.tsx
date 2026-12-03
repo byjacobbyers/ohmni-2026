@@ -47,20 +47,28 @@ function PostListItem({
     format: string | null
     publishedDate: string | null
     impressions: number | null
+    engagementScore: number | null
+    qualityScore: number | null
+    repostCandidate: boolean | null
     imageRef: string | null
   }>({
     ...handle,
-    projection: `{ title, format, publishedDate, impressions, "imageRef": images[0].asset._ref }`,
+    projection: `{ title, format, publishedDate, impressions, engagementScore, qualityScore, repostCandidate, "imageRef": images[0].asset._ref }`,
   })
 
   const thumbUrl = imageUrlFromRef(data?.imageRef, 96)
   const FormatIcon = FORMAT_ICONS[data?.format || 'text'] || DocumentTextIcon
+  const scores =
+    typeof data?.engagementScore === 'number' || typeof data?.qualityScore === 'number'
+      ? `P${data?.engagementScore ?? '–'} Q${data?.qualityScore ?? '–'}`
+      : null
   const subtitle =
     [
       data?.publishedDate,
       typeof data?.impressions === 'number'
         ? `${data.impressions.toLocaleString()} impressions`
         : null,
+      scores,
     ]
       .filter(Boolean)
       .join(' · ') ||
@@ -74,7 +82,7 @@ function PostListItem({
       padding={3}
       radius={2}
       pressed={isSelected}
-      tone={isSelected ? 'primary' : 'default'}
+      tone={isSelected ? 'primary' : data?.repostCandidate ? 'positive' : 'default'}
       style={{ textAlign: 'left', width: '100%' }}
     >
       <Flex align="center" gap={3}>
