@@ -1,5 +1,6 @@
-import { Suspense, useState } from 'react'
+import { Suspense, useRef, useState } from 'react'
 import {
+  useClient,
   useDocument,
   useEditDocument,
   useApplyDocumentActions,
@@ -23,6 +24,7 @@ import { CopyIcon } from '@sanity/icons/Copy'
 import { LaunchIcon } from '@sanity/icons/Launch'
 import { PublishIcon } from '@sanity/icons/Publish'
 import { TrashIcon } from '@sanity/icons/Trash'
+import { UploadIcon } from '@sanity/icons/Upload'
 import type { ChangeEvent } from 'react'
 import {
   FORMATS,
@@ -140,15 +142,29 @@ function BodyField({ handle }: { handle: DocumentHandle }) {
   )
 }
 
-function MediaSection({ handle, format }: { handle: DocumentHandle; format: string }) {
-  const { data: images } = useDocument<
-    { _key: string; alt?: string; asset?: { _ref?: string } }[] | null
-  >({ ...handle, path: 'images' })
-  const { data: video } = useDocument<{ asset?: { _ref?: string } } | null>({
-    ...handle,
-    path: 'video',
-  })
+type ImageItem = {
+  _key: string
+  _type?: string
+  alt?: string
+  asset?: { _type?: string; _ref?: string }
+}
+type FileValue = { _type?: string; asset?: { _type?: string; _ref?: string } } | null
 
+function randomKey(): string {
+  return Math.random().toString(36).slice(2, 10)
+}
+
+function MediaSection({ handle, format }: { handle: DocumentHandle; format: string }) {
+  const client = useClient({ apiVersion: '2025-02-19' })
+  const toast = useToast()
+  const { data: images } = useDocument<ImageItem[] | null>({ ...handle, path: 'images' })
+  const editImages = useEditDocument<ImageItem[] | null>({ ...handle, path: 'images' })
+  const { data: video } = useDocument<FileValue>({ ...handle, path: 'video' })
+  const editVideo = useEditDocument<FileValue>({ ...handle, path: 'video' })
+  const fileInput = useRef<HTMLInputElement>(null)
+  const [uploading, setUploading] = useState(false)
+
+  const isVideo = format === 'video'
   const imageUrls = (images || [])
     .map((image) => ({
       key: image._key,
@@ -156,45 +172,138 @@ function MediaSection({ handle, format }: { handle: DocumentHandle; format: stri
       url: imagePreviewUrlFromRef(image.asset?._ref, 640),
     }))
     .filter((image) => image.url)
-  const videoUrl = format === 'video' ? fileUrlFromRef(video?.asset?._ref) : null
+  const videoUrl = isVideo ? fileUrlFromRef(video?.asset?._ref) : null
   const hasMedia = imageUrls.length > 0 || Boolean(videoUrl)
+
+  async function handleFiles(list: FileList | null) {
+    if (!list || list.length === 0) return
+    setUploading(true)
+    try {
+      if (isVideo) {
+        const file = list[0]
+        const asset = await client.assets.upload('file', file, { filename: file.name })
+        editVideo({ _type: 'file', asset: { _type: 'reference', _ref: asset._id } })
+        toast.push({ status: 'success', title: 'Video uploaded', description: file.name })
+      } else {
+        const added: ImageItem[] = []
+        for (const file of Array.from(list)) {
+          const asset = await client.assets.upload('image', file, { filename: file.name })
+          added.push({
+            _key: randomKey(),
+            _type: 'defaultImage',
+            asset: { _type: 'reference', _ref: asset._id },
+          })
+        }
+        editImages([...(images || []), ...added])
+        toast.push({
+          status: 'success',
+          title: added.length > 1 ? `${added.length} images uploaded` : 'Image uploaded',
+        })
+      }
+    } catch (err) {
+      toast.push({
+        status: 'error',
+        title: 'Upload failed',
+        description: err instanceof Error ? err.message : String(err),
+      })
+    } finally {
+      setUploading(false)
+      if (fileInput.current) fileInput.current.value = ''
+    }
+  }
+
+  function removeImage(key: string) {
+    const next = (images || []).filter((image) => image._key !== key)
+    editImages(next.length > 0 ? next : null)
+  }
 
   return (
     <Card padding={3} radius={2} border tone={hasMedia ? 'default' : 'caution'}>
       <Stack space={3}>
-        <Text size={1} weight="medium">
-          {format === 'video' ? 'Video' : 'Image(s)'}
-        </Text>
+        <Flex align="center" justify="space-between">
+          <Text size={1} weight="medium">
+            {isVideo ? 'Video' : 'Image(s)'}
+          </Text>
+          <Button
+            icon={UploadIcon}
+            text={
+              uploading
+                ? 'Uploading…'
+                : isVideo
+                  ? videoUrl
+                    ? 'Replace video'
+                    : 'Upload video'
+                  : imageUrls.length > 0
+                    ? 'Add image'
+                    : 'Upload image'
+            }
+            fontSize={1}
+            padding={2}
+            mode="ghost"
+            tone="primary"
+            disabled={uploading}
+            onClick={() => fileInput.current?.click()}
+          />
+        </Flex>
+        <input
+          ref={fileInput}
+          type="file"
+          accept={isVideo ? 'video/*' : 'image/*'}
+          multiple={!isVideo}
+          style={{ display: 'none' }}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => handleFiles(e.currentTarget.files)}
+        />
         {imageUrls.length > 0 ? (
-          <Flex gap={2} wrap="wrap">
+          <Flex gap={2} wrap="wrap" align="flex-start">
             {imageUrls.map((image) => (
-              <img
-                key={image.key}
-                src={image.url || undefined}
-                alt={image.alt}
-                style={{
-                  maxWidth: imageUrls.length > 1 ? 150 : 310,
-                  maxHeight: 310,
-                  borderRadius: 3,
-                  display: 'block',
-                  border: '1px solid var(--card-border-color)',
-                }}
-              />
+              <Stack key={image.key} space={1}>
+                <img
+                  src={image.url || undefined}
+                  alt={image.alt}
+                  style={{
+                    maxWidth: imageUrls.length > 1 ? 150 : 310,
+                    maxHeight: 310,
+                    borderRadius: 3,
+                    display: 'block',
+                    border: '1px solid var(--card-border-color)',
+                  }}
+                />
+                <Button
+                  text="Remove"
+                  fontSize={0}
+                  padding={1}
+                  mode="bleed"
+                  tone="critical"
+                  disabled={uploading}
+                  onClick={() => removeImage(image.key)}
+                />
+              </Stack>
             ))}
           </Flex>
         ) : null}
         {videoUrl ? (
-          <video
-            controls
-            preload="metadata"
-            src={videoUrl}
-            style={{ maxWidth: 310, borderRadius: 3, display: 'block' }}
-          />
+          <Stack space={1}>
+            <video
+              controls
+              preload="metadata"
+              src={videoUrl}
+              style={{ maxWidth: 310, borderRadius: 3, display: 'block' }}
+            />
+            <Button
+              text="Remove"
+              fontSize={0}
+              padding={1}
+              mode="bleed"
+              tone="critical"
+              disabled={uploading}
+              onClick={() => editVideo(null)}
+            />
+          </Stack>
         ) : null}
         <Text size={0} muted>
           {hasMedia
-            ? 'To replace or add media, use Open in Studio above — the app does not upload files.'
-            : `No ${format === 'video' ? 'video' : 'image'} attached yet. Upload it in Studio (Open in Studio, above); everything else edits fine right here.`}
+            ? 'Media changes save to the draft — hit Publish changes to make them live.'
+            : `No ${isVideo ? 'video' : 'image'} attached yet — upload one right here.`}
         </Text>
       </Stack>
     </Card>

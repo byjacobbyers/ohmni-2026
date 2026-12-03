@@ -23,5 +23,7 @@ export const STUDIO_URL = (process.env.SANITY_APP_STUDIO_URL || `${SITE_URL}/stu
 
 export function studioEditUrl(documentId: string, documentType: string): string {
   const id = documentId.replace(/^drafts\./, '')
-  return `${STUDIO_URL}/intent/edit/id=${encodeURIComponent(id)};type=${encodeURIComponent(documentType)}/`
+  // No trailing slash: the embedded studio serves slashed URLs verbatim, and a
+  // slash after the last intent param can keep the router from matching the type.
+  return `${STUDIO_URL}/intent/edit/id=${encodeURIComponent(id)};type=${encodeURIComponent(documentType)}`
 }

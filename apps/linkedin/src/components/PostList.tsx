@@ -204,7 +204,14 @@ export function PostList({ selected, onSelect }: Props) {
         documentId: crypto.randomUUID(),
         documentType: DOCUMENT_TYPE,
       }
-      await apply(createDocument(handle))
+      await apply(
+        createDocument(handle, {
+          status,
+          ...(status === 'published'
+            ? { publishedDate: new Date().toISOString().slice(0, 10) }
+            : {}),
+        })
+      )
       onSelect(handle)
     } finally {
       setCreating(false)
