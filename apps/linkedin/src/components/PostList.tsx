@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react'
+import { Suspense, useState, type ComponentType } from 'react'
 import {
   useDocuments,
   useDocumentProjection,
@@ -8,7 +8,25 @@ import {
 } from '@sanity/sdk-react'
 import { Box, Button, Card, Flex, Stack, Tab, TabList, Text } from '@sanity/ui'
 import { AddIcon } from '@sanity/icons/Add'
+import { ActivityIcon } from '@sanity/icons/Activity'
+import { BoltIcon } from '@sanity/icons/Bolt'
+import { DocumentTextIcon } from '@sanity/icons/DocumentText'
+import { FaceHappyIcon } from '@sanity/icons/FaceHappy'
+import { ImageIcon } from '@sanity/icons/Image'
+import { ImagesIcon } from '@sanity/icons/Images'
+import { PlayIcon } from '@sanity/icons/Play'
 import { DOCUMENT_TYPE, STATUSES, formatTitle, type Status } from '../lib/post-constants'
+import { imageUrlFromRef } from '../lib/image-url'
+
+const FORMAT_ICONS: Record<string, ComponentType> = {
+  text: DocumentTextIcon,
+  signal: BoltIcon,
+  image: ImageIcon,
+  video: PlayIcon,
+  carousel: ImagesIcon,
+  meme: FaceHappyIcon,
+  live: ActivityIcon,
+}
 
 type Props = {
   selected: DocumentHandle | null
@@ -28,10 +46,26 @@ function PostListItem({
     title: string | null
     format: string | null
     publishedDate: string | null
+    impressions: number | null
+    imageRef: string | null
   }>({
     ...handle,
-    projection: `{ title, format, publishedDate }`,
+    projection: `{ title, format, publishedDate, impressions, "imageRef": images[0].asset._ref }`,
   })
+
+  const thumbUrl = imageUrlFromRef(data?.imageRef, 96)
+  const FormatIcon = FORMAT_ICONS[data?.format || 'text'] || DocumentTextIcon
+  const subtitle =
+    [
+      data?.publishedDate,
+      typeof data?.impressions === 'number'
+        ? `${data.impressions.toLocaleString()} impressions`
+        : null,
+    ]
+      .filter(Boolean)
+      .join(' · ') ||
+    formatTitle(data?.format || undefined) ||
+    'Draft'
 
   return (
     <Card
@@ -43,16 +77,50 @@ function PostListItem({
       tone={isSelected ? 'primary' : 'default'}
       style={{ textAlign: 'left', width: '100%' }}
     >
-      <Stack space={2}>
-        <Text size={1} weight="medium" textOverflow="ellipsis">
-          {data?.title || 'Untitled post'}
-        </Text>
-        <Text size={0} muted>
-          {[formatTitle(data?.format || undefined), data?.publishedDate]
-            .filter(Boolean)
-            .join(' · ') || '—'}
-        </Text>
-      </Stack>
+      <Flex align="center" gap={3}>
+        <Box flex={1} style={{ minWidth: 0 }}>
+          <Stack space={2}>
+            <Text size={1} weight="medium" textOverflow="ellipsis">
+              {data?.title || 'Untitled post'}
+            </Text>
+            <Text size={0} muted textOverflow="ellipsis">
+              {subtitle}
+            </Text>
+          </Stack>
+        </Box>
+        {thumbUrl ? (
+          <img
+            src={thumbUrl}
+            alt=""
+            width={40}
+            height={40}
+            style={{
+              width: 40,
+              height: 40,
+              objectFit: 'cover',
+              borderRadius: 3,
+              flexShrink: 0,
+              display: 'block',
+            }}
+          />
+        ) : (
+          <Flex
+            align="center"
+            justify="center"
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 3,
+              flexShrink: 0,
+              border: '1px solid var(--card-border-color)',
+            }}
+          >
+            <Text size={2} muted>
+              <FormatIcon />
+            </Text>
+          </Flex>
+        )}
+      </Flex>
     </Card>
   )
 }
@@ -71,7 +139,10 @@ function StatusList({
     filter: 'status == $status',
     params: { status },
     batchSize: 25,
-    orderings: [{ field: '_createdAt', direction: 'desc' }],
+    orderings:
+      status === 'published'
+        ? [{ field: 'publishedDate', direction: 'desc' }]
+        : [{ field: '_createdAt', direction: 'desc' }],
   })
 
   return (

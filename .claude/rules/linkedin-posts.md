@@ -44,8 +44,10 @@ phrase in brand blue.
 ## The dashboard app (`apps/linkedin/`)
 
 Sanity App SDK app (pnpm workspace package) deployed to the org Dashboard:
-pipeline list, editor with char counters and feed preview, live Signal card
-preview, copy text / download PNG, tracking fields.
+pipeline list (thumbnail or format icon per row), editor with char counters
+and feed preview, live Signal card preview, copy text / download PNG, tracking
+fields, and a Performance view (impressions vs a trailing-median baseline,
+comments, medians by pillar/format, ranked table — no pie charts).
 
 - Dev: `pnpm --filter ohmni-linkedin-app dev` (needs `sanity login`).
   Deploy: `pnpm --filter ohmni-linkedin-app deploy`; after the first deploy,

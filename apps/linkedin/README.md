@@ -14,6 +14,9 @@ What it does:
   the site's `/api/og/linkedin`, download the PNG.
 - **Tracking** — post URL, dates, impressions/likes/comments, engagement and
   quality scores, repost flags.
+- **Performance** — impressions per post against a trailing-median baseline,
+  comments per post, median impressions by pillar and format, and a ranked
+  table. Medians, not means: one outlier shouldn't rewrite the story.
 
 Posting is manual by design: copy the text, download the card, post on
 LinkedIn, paste the post URL back.
