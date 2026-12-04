@@ -1,4 +1,4 @@
-import { groq } from 'next-sanity'
+import { defineQuery, groq } from 'next-sanity'
 import { routeQuery } from '../objects/route-query'
 
 /**
@@ -28,16 +28,16 @@ const navItemsQuery = groq`
 `
 
 /** `$id` is `header` or `header--es`; see localizedId in lib/translate.ts. */
-export const headerQuery = groq`
+export const headerQuery = defineQuery(`
   *[_type == "navigation" && _id == $id][0] {
     title,
     ${navItemsQuery}
   }
-`
+`)
 
-export const footerQuery = groq`
+export const footerQuery = defineQuery(`
   *[_type == "navigation" && _id == $id][0] {
     title,
     ${navItemsQuery}
   }
-`
+`)

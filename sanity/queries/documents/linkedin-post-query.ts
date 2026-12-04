@@ -1,4 +1,4 @@
-import { groq } from 'next-sanity'
+import { defineQuery } from 'next-sanity'
 
 /**
  * Minimal fetch for `/api/og/linkedin`: one LinkedIn post by id plus the
@@ -6,7 +6,7 @@ import { groq } from 'next-sanity'
  * published or draft id; the route passes both forms and takes the draft
  * when the client's perspective exposes it.
  */
-export const linkedinCardDataQuery = groq`{
+export const linkedinCardDataQuery = defineQuery(`{
   "doc": *[_type == "linkedinPost" && _id in [$id, "drafts." + $id]] | order(_updatedAt desc) [0] {
     title,
     signalCard { heading, background }
@@ -16,4 +16,4 @@ export const linkedinCardDataQuery = groq`{
     companyLine,
     avatar { ..., asset-> { _id, url } }
   }
-}`
+}`)

@@ -1,4 +1,4 @@
-import { groq } from 'next-sanity'
+import { defineQuery } from 'next-sanity'
 
 /**
  * Page slugs that are not standalone indexable routes under /[slug]:
@@ -15,19 +15,19 @@ export const EXCLUDED_PAGE_SLUGS = [
 ]
 
 /** Lightweight slug + updatedAt only (sitemap / SEO). */
-export const pagesSitemapQuery = groq`*[_type == "page" && defined(slug.current) && seo.noIndex != true] {
+export const pagesSitemapQuery = defineQuery(`*[_type == "page" && defined(slug.current) && seo.noIndex != true] {
   "slug": slug.current,
   "language": coalesce(language, "en"),
   _updatedAt
-}`
+}`)
 
-export const eventsSitemapQuery = groq`*[_type == "event" && defined(slug.current)] {
+export const eventsSitemapQuery = defineQuery(`*[_type == "event" && defined(slug.current)] {
   "slug": slug.current,
   _updatedAt
-}`
+}`)
 
-export const postsSitemapQuery = groq`*[_type == "post" && defined(slug.current)] {
+export const postsSitemapQuery = defineQuery(`*[_type == "post" && defined(slug.current)] {
   "slug": slug.current,
   "language": coalesce(language, "en"),
   _updatedAt
-}`
+}`)

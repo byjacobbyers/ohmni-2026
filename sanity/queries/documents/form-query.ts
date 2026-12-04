@@ -1,4 +1,4 @@
-import { groq } from 'next-sanity'
+import { defineQuery, groq } from 'next-sanity'
 
 /** Portable text projection for form disclaimers (simpleText). */
 // @sanity-typegen-ignore
@@ -30,10 +30,10 @@ export const formDocumentProjection = groq`{
   ${disclaimerProjection}
 }`
 
-export const formSettingsQuery = groq`*[_type == "formSettings" && coalesce(language, "en") == $lang][0] {
+export const formSettingsQuery = defineQuery(`*[_type == "formSettings" && coalesce(language, "en") == $lang][0] {
   optInLabel,
   optInDefault,
   showOptInByDefault,
   defaultSubmitLabel,
   ${disclaimerProjection}
-}`
+}`)

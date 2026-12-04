@@ -1,4 +1,4 @@
-import { groq } from 'next-sanity'
+import { defineQuery, groq } from 'next-sanity'
 import { imageQuery } from '../objects/image-query'
 
 const seoOgProjection = groq`{
@@ -10,7 +10,7 @@ const seoOgProjection = groq`{
 }`
 
 /** Minimal fetch for `/api/og`: one document by slug + site settings. */
-export const ogRouteDataQuery = groq`{
+export const ogRouteDataQuery = defineQuery(`{
   "doc": *[_type == $docType && slug.current == $slug && coalesce(language, "en") == $lang][0] {
     title,
     seo ${seoOgProjection}
@@ -22,4 +22,4 @@ export const ogRouteDataQuery = groq`{
     organizationJsonLd { name },
     seo ${seoOgProjection}
   }
-}`
+}`)
