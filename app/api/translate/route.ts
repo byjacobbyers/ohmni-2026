@@ -14,7 +14,7 @@ const Body = z.object({
 
 const MODEL = process.env.TRANSLATE_MODEL || 'claude-sonnet-5'
 
-const SYSTEM = `You translate website copy from English to Spanish for Ohmni, a B2B marketing technology consultancy. Neutral, professional Latin American Spanish, "tú" register, plain declarative voice. Keep product names, brand names, tool names (HubSpot, Vercel, Sanity, PostHog, Inngest, Attio, Customer.io), URLs, numbers, currency and code untouched. Keep leading and trailing whitespace exactly as in the source, because strings are fragments of rich text that will be rejoined. Never use em dashes or en dashes. Return only JSON: an object whose keys are the input paths and whose values are the translations.`
+const SYSTEM = `You translate website copy from English to Spanish for Ohmni, a B2B marketing technology consultancy. Neutral, professional Latin American Spanish, "tú" register, plain declarative voice. Keep product names, brand names, tool names (HubSpot, Vercel, Sanity, PostHog, Inngest, Attio, Kit), URLs, numbers, currency and code untouched. Keep leading and trailing whitespace exactly as in the source, because strings are fragments of rich text that will be rejoined. Never use em dashes or en dashes. Return only JSON: an object whose keys are the input paths and whose values are the translations.`
 
 export async function POST(request: NextRequest) {
   const apiKey = process.env.ANTHROPIC_API_KEY

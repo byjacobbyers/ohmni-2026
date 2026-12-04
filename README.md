@@ -12,7 +12,7 @@ The Ohmni business site: Next.js 16 + Sanity, deployed on Vercel.
   Configure GA4 and other tags inside GTM, not in app code. Optional:
   `NEXT_PUBLIC_ENABLE_GEOLOCATION=true` pushes a `geolocation_detected`
   data-layer event (consent-gated) via `/api/geolocation`.
-- **Lead pipeline** (Inngest): form → Attio CRM + Customer.io journey + PostHog
+- **Lead pipeline** (Inngest): form → Attio CRM + Kit subscriber (opted-in leads) + PostHog
   event + Slack ping + Resend notification, each step retried independently
 - **CMS-driven redirects** enforced in `proxy.ts`
 - **SEO/AEO**: server-rendered JSON-LD on every content type, canonicals,

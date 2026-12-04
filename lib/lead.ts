@@ -9,7 +9,7 @@ export type Lead = {
   path?: string
   /** Language of the page the form was on */
   lang?: 'en' | 'es'
-  /** Machine form id (slug) for Customer.io / data-form-name */
+  /** Machine form id (slug) for the Kit form tag / data-form-name */
   formName?: string
   /** Human title for emails / Slack */
   formTitle?: string
@@ -134,78 +134,6 @@ export async function createAttioLeadNote(recordId: string, lead: Lead) {
   })
   if (!res.ok) {
     throw new Error(`Attio note failed: ${res.status} ${await res.text()}`)
-  }
-  return { ok: true }
-}
-
-const customerioBase = () =>
-  process.env.CUSTOMERIO_REGION === 'eu'
-    ? 'https://track-eu.customer.io'
-    : 'https://track.customer.io'
-
-function customerioAuth() {
-  const basic = Buffer.from(
-    `${process.env.CUSTOMERIO_SITE_ID}:${process.env.CUSTOMERIO_TRACK_API_KEY}`
-  ).toString('base64')
-  return { Authorization: `Basic ${basic}`, 'Content-Type': 'application/json' }
-}
-
-/**
- * Identifies the lead in Customer.io and fires a lead_submitted event so
- * journeys can trigger on it. Keys unset -> no-op.
- */
-/**
- * @param personId Stable identifier for the person, normally the Attio record id.
- *   Customer.io keys people on `id` first and `email` second; identifying by
- *   email alone leaves `id` blank, and a later email change then creates a
- *   duplicate. Tying it to the CRM record keeps one person per human.
- */
-export async function trackLeadInCustomerio(lead: Lead, personId?: string) {
-  if (!process.env.CUSTOMERIO_SITE_ID || !process.env.CUSTOMERIO_TRACK_API_KEY) {
-    return { skipped: 'Customer.io Track API keys not set' }
-  }
-
-  const id = encodeURIComponent(lead.email)
-
-  const identify = await fetch(`${customerioBase()}/api/v1/customers/${id}`, {
-    method: 'PUT',
-    headers: customerioAuth(),
-    body: JSON.stringify({
-      ...(personId && { id: personId }),
-      email: lead.email,
-      name: lead.name,
-      // Reserved attribute: Customer.io does not infer it, so without this the
-      // person has no "created" date. Unix seconds, from the submission time.
-      // A repeat submit moves it to the latest submission; acceptable for now.
-      created_at: Math.floor(Date.parse(lead.submittedAt) / 1000),
-      ...(lead.lang && { language: lead.lang }),
-      ...(typeof lead.marketingOptIn === 'boolean' && {
-        marketing_opt_in: lead.marketingOptIn,
-      }),
-    }),
-  })
-  if (!identify.ok) {
-    throw new Error(`Customer.io identify failed: ${identify.status} ${await identify.text()}`)
-  }
-
-  const track = await fetch(`${customerioBase()}/api/v1/customers/${id}/events`, {
-    method: 'POST',
-    headers: customerioAuth(),
-    body: JSON.stringify({
-      name: 'lead_submitted',
-      data: {
-        ...(lead.path && { path: lead.path }),
-        ...(lead.formName && { form_name: lead.formName }),
-        ...(lead.formTitle && { form_title: lead.formTitle }),
-        ...(typeof lead.marketingOptIn === 'boolean' && {
-          marketing_opt_in: lead.marketingOptIn,
-        }),
-        ...(lead.fields && Object.keys(lead.fields).length > 0 && { fields: lead.fields }),
-      },
-    }),
-  })
-  if (!track.ok) {
-    throw new Error(`Customer.io event failed: ${track.status} ${await track.text()}`)
   }
   return { ok: true }
 }

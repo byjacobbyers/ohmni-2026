@@ -6,10 +6,10 @@ import {
   createAttioLeadNote,
   sendLeadNotification,
   sendSlackAlert,
-  trackLeadInCustomerio,
   upsertAttioPerson,
   type Lead,
 } from '@/lib/lead'
+import { syncLeadToKit } from '@/lib/kit'
 
 /**
  * The speed-to-lead pipeline (BUILD-PLAN Task 2). CRM is the system of record;
@@ -59,7 +59,7 @@ export const leadSubmitted = inngest.createFunction(
         // Person properties, so the profile is filled in even when browser
         // consent was denied and the client never identified. The Attio
         // record id is the bridge: PostHog stays keyed by email, but every
-        // person carries the CRM id that Customer.io also uses, so one human
+        // person carries the CRM id that Kit also stores, so one human
         // is one hop away in any system.
         $set: {
           email: distinctId,
@@ -69,12 +69,10 @@ export const leadSubmitted = inngest.createFunction(
       })
     )
 
-    // Lifecycle lane: identify + event so Customer.io journeys can trigger
-    // The CRM record id becomes the Customer.io person id, so one human stays
-    // one person across both even if their email changes later.
-    const customerio = await step.run('customerio-track', () =>
-      trackLeadInCustomerio(lead, attio.recordId)
-    )
+    // Lifecycle lane: opted-in leads become Kit subscribers, tagged so Kit
+    // automations can start from the tag. Leads without opt-in are skipped
+    // here and live in the CRM only.
+    const kit = await step.run('kit-subscribe', () => syncLeadToKit(lead, attio.recordId))
 
     // Instant heads-up in Slack for every lead (same webhook as failure alerts).
     // Runs before the email step so a broken email lane can't suppress the ping.
@@ -90,6 +88,6 @@ export const leadSubmitted = inngest.createFunction(
 
     const email = await step.run('resend-notification', () => sendLeadNotification(lead))
 
-    return { attio, customerio, email }
+    return { attio, kit, email }
   }
 )
