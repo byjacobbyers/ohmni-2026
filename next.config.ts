@@ -1,4 +1,10 @@
 import type { NextConfig } from "next";
+import { standaloneStudioUrl } from "./lib/studio-url";
+
+// TODO(standalone-studio): set NEXT_PUBLIC_SANITY_STUDIO_URL to the deployed
+// Studio (for example https://<host>.sanity.studio) once `sanity deploy` has
+// run. Until then this is null and /studio keeps serving the embedded Studio.
+const studioUrl = standaloneStudioUrl(process.env.NEXT_PUBLIC_SANITY_STUDIO_URL);
 
 const nextConfig: NextConfig = {
   images: {
@@ -8,6 +14,15 @@ const nextConfig: NextConfig = {
         hostname: "cdn.sanity.io",
       },
     ],
+  },
+  // Standalone Studio: /studio and its deep links move to the Studio's own
+  // origin, path preserved (/studio/structure/x -> <studio>/structure/x).
+  async redirects() {
+    if (!studioUrl) return [];
+    return [
+      { source: "/studio", destination: studioUrl, permanent: false },
+      { source: "/studio/:path*", destination: `${studioUrl}/:path*`, permanent: false },
+    ];
   },
   // First-party reverse proxy for PostHog so capture survives ad blockers.
   async rewrites() {
