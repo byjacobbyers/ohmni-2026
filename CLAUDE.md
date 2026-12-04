@@ -18,6 +18,7 @@ Project instructions are split under [`.claude/rules/`](.claude/rules/). Claude 
 | `linkedin-posts.md` | LinkedIn posts: `linkedinPost` docs, Signal cards, the dashboard app in `apps/linkedin` |
 | `ai-readability.md` | llms.txt, `.md` twins, the dynamic-for-measurement rule, the serializer gate |
 | `internationalization.md` | Spanish at `/es`, same slug, `<id>--es` twins, fallback and hreflang rules |
+| `studio-simple-view.md` | Role-based hiding in Studio: administrators see everything, other roles get the simple view |
 
 **Adding a rule:** create `.claude/rules/<topic>.md`. Optional YAML frontmatter `paths:` scopes it to globs (only loads when matching files are in play).
 
