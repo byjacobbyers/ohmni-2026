@@ -18,6 +18,7 @@ import {structure} from './sanity/structure'
 import { browseSectionGalleryAction } from './sanity/actions/browse-section-gallery-action'
 import { TranslateAction } from './sanity/actions/translate-action'
 import { I18N_TYPES } from './sanity/schemas/lib/language'
+import { isAdmin } from './sanity/schemas/lib/roles'
 import { resolveLocations } from './sanity/presentation/locations'
 import { brand } from '@/lib/brand'
 import { getPublicSiteUrl } from '@/lib/site-url'
@@ -102,6 +103,9 @@ export default defineConfig({
     }),
     visionTool({defaultApiVersion: apiVersion}),
   ],
+  // Simple view: Vision (raw GROQ) is an administrator tool.
+  tools: (prev, {currentUser}) =>
+    isAdmin(currentUser) ? prev : prev.filter((tool) => tool.name !== 'vision'),
   document: {
     singletons,
     actions: (prev, context) => {
