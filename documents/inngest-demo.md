@@ -12,7 +12,7 @@ than a diagram. Every name below is the actual name in the code.
 | Manager | Inngest, function `lead-submitted` | app.inngest.com → Functions → `lead-submitted` → Runs |
 | Worker 1 | Attio, steps `attio-upsert-person` + `attio-timeline-note` | Attio → People |
 | Worker 2 | PostHog, step `posthog-server-event` | PostHog → Activity → event `lead_submitted` |
-| Worker 3 | Customer.io, step `customerio-track` | Customer.io → People → the profile → Activity |
+| Worker 3 | Kit, step `kit-subscribe` | Kit → Subscribers → the profile → Tags |
 | Worker 4 | Slack, step `slack-new-lead-ping` | The alerts channel |
 | Worker 5 | Resend, step `resend-notification` | Your inbox, and Resend → Emails |
 
@@ -24,7 +24,7 @@ a broken email lane can never suppress the ping.
 
 1. Open these tabs, in this order, so you can walk left to right:
    ohmni.tech/free-site-audit · app.inngest.com (Functions → `lead-submitted`)
-   · Attio People · Customer.io People · the Slack channel · your inbox.
+   · Attio People · Kit Subscribers · the Slack channel · your inbox.
 2. Pick a throwaway identity you can find later, for example
    `you+demo@yourdomain`. Everything downstream keys off that email.
 3. Send one test lead now so there is a **completed run from today** to show
@@ -45,7 +45,7 @@ a duration and an output for each:
 attio-upsert-person   → { recordId: "…" }
 attio-timeline-note   → ok
 posthog-server-event  → ok
-customerio-track      → { … }
+kit-subscribe         → { subscriberId: …, tags: [ … ] }
 slack-new-lead-ping   → ok
 resend-notification   → { id: "…" }
 ```
@@ -54,8 +54,8 @@ Say: *this is the logbook. Every envelope, every worker, every attempt.* Open
 one step's output so they see it is real data, not a green tick.
 
 **3. Workers.** Now go down the tabs and show each result landed:
-Attio has the person and a timeline note; Customer.io has the profile with
-the event on it; Slack has the "New lead via Free Site Audit" message; your
+Attio has the person and a timeline note; Kit has the subscriber with
+the `lead` and form tags on it; Slack has the "New lead via Free Site Audit" message; your
 inbox has the notification. PostHog has `lead_submitted` with `crm_synced:
 true`. Five tabs, one envelope, under sixty seconds end to end.
 
@@ -106,6 +106,6 @@ past run. Replay the morning's run and narrate the steps as they re-execute.
 
 ## Cleanup
 
-Delete the demo person from Attio and Customer.io afterward, the same way
+Delete the demo person from Attio and Kit afterward, the same way
 the `+audit-test` profiles were cleaned up before. PostHog and Inngest can
 keep their records; they are the logbook.

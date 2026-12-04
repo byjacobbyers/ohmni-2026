@@ -42,7 +42,7 @@ export default defineType({
       title: 'Field Name',
       type: 'string',
       description:
-        'Machine key for submissions (Customer.io fields, emails). Lowercase letters, numbers, underscores.',
+        'Machine key for submissions (CRM notes, emails). Lowercase letters, numbers, underscores.',
       validation: (Rule) =>
         Rule.required()
           .regex(/^[a-z][a-z0-9_]*$/, {

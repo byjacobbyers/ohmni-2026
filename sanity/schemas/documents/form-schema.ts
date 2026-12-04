@@ -20,7 +20,7 @@ export default defineType({
       title: 'Form ID',
       type: 'slug',
       description:
-        'Machine id for data-form-name and Customer.io form_name (e.g. contact, free-audit).',
+        'Machine id for data-form-name and the Kit form tag (e.g. contact, free-audit).',
       options: { source: 'title', maxLength: 64 },
       validation: (Rule) =>
         Rule.required().custom(async (slug, context) => {
