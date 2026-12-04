@@ -19,6 +19,7 @@ Project instructions are split under [`.claude/rules/`](.claude/rules/). Claude 
 | `ai-readability.md` | llms.txt, `.md` twins, the dynamic-for-measurement rule, the serializer gate |
 | `internationalization.md` | Spanish at `/es`, same slug, `<id>--es` twins, fallback and hreflang rules |
 | `studio-simple-view.md` | Role-based hiding in Studio: administrators see everything, other roles get the simple view |
+| `standalone-studio.md` | One Studio config for embedded `/studio` and the standalone build; app calls, env injection, CORS |
 
 **Adding a rule:** create `.claude/rules/<topic>.md`. Optional YAML frontmatter `paths:` scopes it to globs (only loads when matching files are in play).
 
