@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { adminOnly } from '../lib/roles'
 import {DocumentIcon} from '@sanity/icons/Document'
 import HomeSeoNoticeField from '../inputs/home-seo-notice'
 import { isUniqueWithinLanguage, languageField } from '../lib/language'
@@ -11,7 +12,7 @@ export default defineType({
   groups: [
     { title: 'Page content', name: 'page', default: true },
     { title: 'SEO & Settings', name: 'seo' },
-    { title: 'JSON-LD', name: 'jsonLd' },
+    { title: 'JSON-LD', name: 'jsonLd', hidden: adminOnly },
   ],
   fields: [
     defineField({
@@ -74,6 +75,7 @@ export default defineType({
       title: 'JSON-LD',
       type: 'pageJsonLd',
       group: 'jsonLd',
+      hidden: adminOnly,
       description:
         'Optional structured-data overrides. FAQ schema is still generated automatically from FAQ blocks.',
       options: { collapsible: true, collapsed: false },

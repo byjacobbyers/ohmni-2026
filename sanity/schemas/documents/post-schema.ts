@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { adminOnly } from '../lib/roles'
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import { isUniqueWithinLanguage, languageField } from '../lib/language'
 
@@ -10,7 +11,7 @@ export default defineType({
   groups: [
     { title: 'Post Details', name: 'post', default: true },
     { title: 'SEO & Settings', name: 'seo' },
-    { title: 'JSON-LD', name: 'jsonLd' },
+    { title: 'JSON-LD', name: 'jsonLd', hidden: adminOnly },
   ],
   fields: [
     defineField({
@@ -94,6 +95,7 @@ export default defineType({
       title: 'Article JSON-LD',
       type: 'articleJsonLd',
       group: 'jsonLd',
+      hidden: adminOnly,
       description:
         'Optional overrides for Article structured data. Type stays Article; FAQ blocks still auto-generate FAQPage.',
       options: { collapsible: true, collapsed: false },

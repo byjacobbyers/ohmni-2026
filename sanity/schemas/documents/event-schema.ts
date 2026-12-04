@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { adminOnly } from '../lib/roles'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 
 export default defineType({
@@ -9,7 +10,7 @@ export default defineType({
   groups: [
     { title: 'Event Details', name: 'event', default: true },
     { title: 'SEO & Settings', name: 'seo' },
-    { title: 'JSON-LD', name: 'jsonLd' },
+    { title: 'JSON-LD', name: 'jsonLd', hidden: adminOnly },
   ],
   fields: [
     defineField({
@@ -82,6 +83,7 @@ export default defineType({
       title: 'Event JSON-LD',
       type: 'eventJsonLd',
       group: 'jsonLd',
+      hidden: adminOnly,
       description:
         'Optional overrides for Event structured data. Type stays Event; FAQ blocks still auto-generate FAQPage.',
       options: { collapsible: true, collapsed: false },
