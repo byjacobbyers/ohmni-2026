@@ -1,4 +1,5 @@
 import { defineType, defineField } from 'sanity'
+import { adminOnly, adminOnlyAnd } from '../lib/roles'
 import {LinkIcon} from '@sanity/icons/Link'
 
 export default defineType({
@@ -12,9 +13,9 @@ export default defineType({
   },
   groups: [
     { name: 'general', title: 'General', default: true },
-    { name: 'attributes', title: 'Attributes' },
-    { name: 'analytics', title: 'Analytics' },
-    { name: 'advanced', title: 'Advanced' },
+    { name: 'attributes', title: 'Attributes', hidden: adminOnly },
+    { name: 'analytics', title: 'Analytics', hidden: adminOnly },
+    { name: 'advanced', title: 'Advanced', hidden: adminOnly },
   ],
   fields: [
     defineField({
@@ -126,6 +127,7 @@ export default defineType({
       name: 'trackingId',
       type: 'string',
       group: 'analytics',
+      hidden: adminOnly,
       description: 'Event name to send to GA4/GTM when this link is clicked',
     }),
     defineField({
@@ -133,6 +135,7 @@ export default defineType({
       name: 'ariaLabel',
       type: 'string',
       group: 'advanced',
+      hidden: adminOnly,
       description: 'Accessible label for screen readers',
     }),
     defineField({
@@ -151,13 +154,14 @@ export default defineType({
         ],
       },
       description: 'Additional rel attributes for the link',
-      hidden: ({ parent }) => parent?.linkType !== 'external',
+      hidden: adminOnlyAnd(({ parent }) => parent?.linkType !== 'external'),
     }),
     defineField({
       title: 'Title Attribute',
       name: 'titleAttr',
       type: 'string',
       group: 'attributes',
+      hidden: adminOnly,
       description: 'Tooltip text shown on hover',
     }),
     defineField({
@@ -165,6 +169,7 @@ export default defineType({
       name: 'dataAttributes',
       type: 'array',
       group: 'attributes',
+      hidden: adminOnly,
       of: [
         {
           type: 'object',
