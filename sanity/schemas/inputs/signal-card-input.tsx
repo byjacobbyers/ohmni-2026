@@ -13,6 +13,7 @@ import type { ObjectInputProps } from 'sanity'
 import { useFormValue } from 'sanity'
 import { Stack, Text, Box, Spinner } from '@sanity/ui'
 import { getPublicSiteUrl } from '@/lib/site-url'
+import { appOriginInBrowser } from '../../studio-site'
 import { hasPortableHeading } from '@/lib/og-simple-text'
 
 function normalizeOrigin(url: string): string {
@@ -25,7 +26,7 @@ const subscribeToNothing = () => () => {}
 function usePreviewOrigin(): string {
   return useSyncExternalStore(
     subscribeToNothing,
-    () => normalizeOrigin(window.location.origin),
+    () => normalizeOrigin(appOriginInBrowser()),
     () => normalizeOrigin(getPublicSiteUrl())
   )
 }

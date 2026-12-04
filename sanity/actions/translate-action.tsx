@@ -4,6 +4,7 @@ import { useToast } from '@sanity/ui'
 import { useClient, type DocumentActionComponent } from 'sanity'
 import { useRouter } from 'sanity/router'
 import { I18N_TYPES } from '../schemas/lib/language'
+import { appUrl } from '../studio-site'
 import { extractStrings, injectStrings, localizeDocument, localizedId } from '@/lib/translate'
 
 const TYPES = new Set<string>(I18N_TYPES)
@@ -51,7 +52,7 @@ export const TranslateAction: DocumentActionComponent = (props) => {
     setBusy(true)
     try {
       const strings = extractStrings(doc)
-      const res = await fetch('/api/translate', {
+      const res = await fetch(appUrl('/api/translate'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ strings, target: 'es' }),

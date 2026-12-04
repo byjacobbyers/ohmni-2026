@@ -1,7 +1,9 @@
 'use client'
 
 /**
- * This configuration is used to for the Sanity Studio that’s mounted on the `/app/studio/[[...tool]]/page.tsx` route
+ * One config, two hosts: the Studio embedded at `/studio` in the Next app
+ * (`app/(studio)`), and the standalone Studio the Sanity CLI builds
+ * (`sanity dev` / `sanity build` / `sanity deploy`). See `sanity/studio-site.ts`.
  */
 
 import {visionTool} from '@sanity/vision'
@@ -21,13 +23,12 @@ import { I18N_TYPES } from './sanity/schemas/lib/language'
 import { isAdmin } from './sanity/schemas/lib/roles'
 import { resolveLocations } from './sanity/presentation/locations'
 import { brand } from '@/lib/brand'
-import { getPublicSiteUrl } from '@/lib/site-url'
+import { siteOrigin, studioBasePath } from './sanity/studio-site'
 
 // Prefer explicit preview origin; otherwise local in next dev, production URL in prod.
 // Do NOT fall back to NEXT_PUBLIC_SITE_URL while developing — Presentation would
 // try to talk to production from a localhost Studio and hang on “Resolving locations…”.
-const previewOrigin =
-  process.env.SANITY_STUDIO_PREVIEW_ORIGIN?.replace(/\/+$/, '') || getPublicSiteUrl()
+const previewOrigin = siteOrigin
 
 const SECTION_DOC_TYPES = new Set(['page', 'post', 'event'])
 const TRANSLATABLE_TYPES = new Set<string>(I18N_TYPES)
@@ -67,7 +68,7 @@ const singletons = [
 export default defineConfig({
   name: 'default',
   title: brand.name,
-  basePath: '/studio',
+  basePath: studioBasePath,
   projectId,
   dataset,
   schema,

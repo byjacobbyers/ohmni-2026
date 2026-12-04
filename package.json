@@ -13,6 +13,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
+    "studio:dev": "sanity dev",
+    "studio:build": "sanity build",
     "typegen": "sanity schema extract --path=schema.json --enforce-required-fields --force && sanity typegen generate",
     "sections:previews": "node scripts/capture-section-previews.mjs"
   },
