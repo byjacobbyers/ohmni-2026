@@ -8,8 +8,8 @@ import {
 } from '../lib/section-chrome'
 
 /**
- * A grid of panels: eyebrow, title, optional tags, body, one optionally
- * highlighted, with a kicker above and a note below.
+ * A grid of panels: optional 16:9 image, eyebrow, title, optional tags, body,
+ * one optionally highlighted, with a kicker above and a note below.
  *
  * One shape for phases of a plan, roles in a system, areas of a job, or
  * properties of a stack. Left-aligned and dense, where columnBlock cards are
@@ -41,6 +41,8 @@ export default defineType({
         defineField({
           name: 'panel', title: 'Panel', type: 'object',
           fields: [
+            defineField({ name: 'image', title: 'Image', type: 'defaultImage',
+              description: 'Optional. Shown at 16:9 above the eyebrow. Use the same kind of image on every panel in the row.' }),
             defineField({ name: 'eyebrow', type: 'string', description: 'Weeks 1 to 2, Front desk, Platform…' }),
             defineField({ name: 'title', type: 'string', validation: (R) => R.required() }),
             defineField({ name: 'tags', title: 'Tags', type: 'array', of: [{ type: 'string' }],
@@ -49,8 +51,8 @@ export default defineType({
             defineField({ name: 'highlight', title: 'Highlight this panel', type: 'boolean', initialValue: false }),
           ],
           preview: {
-            select: { title: 'title', subtitle: 'eyebrow', highlight: 'highlight' },
-            prepare: ({ title, subtitle, highlight }) => ({ title: highlight ? `${title} ★` : title, subtitle }),
+            select: { title: 'title', subtitle: 'eyebrow', highlight: 'highlight', media: 'image' },
+            prepare: ({ title, subtitle, highlight, media }) => ({ title: highlight ? `${title} ★` : title, subtitle, media }),
           },
         }),
       ],

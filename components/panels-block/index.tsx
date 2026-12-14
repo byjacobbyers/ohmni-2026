@@ -1,4 +1,5 @@
 import AppearAnimation from '@/components/appear-animation'
+import SanityImage from '@/components/sanity-image'
 import SimpleText from '@/components/simple-text'
 import TextureSectionBackdrop from '@/components/texture-section-backdrop'
 import { normalizeSectionBackground, sectionBackgroundClasses } from '@/lib/section-background'
@@ -6,7 +7,7 @@ import { cn } from '@/lib/utils'
 import type { PanelsBlockProps } from '@/types/components/panels-block-type'
 
 /**
- * Dense left-aligned panels. The highlighted panel gets a primary top bar and
+ * Dense left-aligned panels, each with an optional 16:9 image on top. The highlighted panel gets a primary top bar and
  * border; everything else is the card surface. Tags render as chips.
  */
 export default function PanelsBlock({
@@ -58,6 +59,15 @@ export default function PanelsBlock({
               )}
             >
               <div className={cn('h-1', p.highlight ? 'bg-primary' : 'bg-border/60')} />
+              {p.image ? (
+                <div className="relative aspect-video w-full overflow-hidden border-b border-border">
+                  <SanityImage
+                    image={p.image}
+                    className="object-cover"
+                    sizes={columnsPerRow === 2 ? '(max-width: 768px) 100vw, 50vw' : '(max-width: 768px) 100vw, 33vw'}
+                  />
+                </div>
+              ) : null}
               <div className="flex flex-1 flex-col gap-2 p-5">
                 {p.eyebrow ? (
                   <p className={cn('text-xs tracking-[0.12em] uppercase', p.highlight ? 'text-primary' : 'text-muted-foreground')}>
