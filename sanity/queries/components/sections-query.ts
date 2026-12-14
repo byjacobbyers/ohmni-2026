@@ -131,7 +131,7 @@ export const sectionsQuery = groq`
     },
     _type == 'panelsBlock' => {
       ...,
-      panels[] { ..., body[] { ..., markDefs[] { ..., ${linkWithRouteMarkDef} } } },
+      panels[] { ..., image { ${imageQuery} }, body[] { ..., markDefs[] { ..., ${linkWithRouteMarkDef} } } },
       note[] { ..., markDefs[] { ..., ${linkWithRouteMarkDef} } }
     },
     _type == 'postsBlock' => {

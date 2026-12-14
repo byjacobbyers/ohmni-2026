@@ -57,6 +57,11 @@ export default function PresentationDeck({
         '[&>section]:min-h-screen [&>section]:items-center [&>section]:py-10 [&>section]:pb-20',
         'md:[&>section]:py-12 md:[&>section]:pb-20',
         '[&_.content]:max-w-4xl [&_.text-center_.content]:mx-auto',
+        // The template already fades each screen in. Sections also fade and
+        // scale themselves in on scroll, which on a deck stacks a second
+        // ~0.5s reveal on every keypress. Show section content at once here;
+        // the section components keep their page behavior.
+        "[&_[style*='opacity']]:opacity-100! [&_[style*='opacity']]:[transform:none]!",
         // ── Phone ────────────────────────────────────────────────────────────
         // A deck screen is one idea. Stacking card grids turns one idea into
         // three viewports of scrolling, so below md the cards stay in a row and
