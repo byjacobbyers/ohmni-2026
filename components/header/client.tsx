@@ -237,6 +237,9 @@ export default function Header({ navigation, brandName, brandTagline, lang }: He
         // inert pairs with aria-hidden: without it the closed drawer's links
         // stay keyboard-focusable (Lighthouse aria-hidden-focus)
         inert={!isOpen}
+        // Lenis swallows wheel events for the page; this hands them back so
+        // the drawer scrolls natively with a wheel or trackpad
+        data-lenis-prevent
       >
         {navigation && (
           <MobileNav

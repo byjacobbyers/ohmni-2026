@@ -53,8 +53,7 @@ export default function DesktopNav({
   return (
     <NavigationMenu
       // The shared viewport is one panel for the whole menu, so it can only sit
-      // at one edge. Opting out lets each panel render inside its own item and
-      // hang from that trigger's left edge.
+      // at one edge. Opting out lets each panel render inside its own item.
       viewport={false}
       className="hidden lg:flex"
     >
@@ -65,23 +64,28 @@ export default function DesktopNav({
           if (isSubNav(item)) {
             if (!item.items?.length) return null
             return (
-              <NavigationMenuItem key={item._key || `sub-${i}`}>
+              // static: the panel positions against the whole menu, not this
+              // item, so it can hang from the menu's right edge (see below).
+              // Stretching the trigger to the menu's full height keeps the
+              // pointer's path from label to panel unbroken.
+              <NavigationMenuItem key={item._key || `sub-${i}`} className="static flex self-stretch">
                 {/* The shadcn trigger hard-codes text-sm, h-9 and a hover
                     background. Strip all three so a dropdown label reads
                     exactly like the plain routes beside it. */}
                 <NavigationMenuTrigger
-                  className={`${labelClass} h-auto bg-transparent p-0 text-base xl:text-lg 2xl:text-2xl hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent data-[state=open]:hover:bg-transparent data-[state=open]:focus:bg-transparent`}
+                  className={`${labelClass} h-full bg-transparent p-0 text-base xl:text-lg 2xl:text-2xl hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent data-[state=open]:hover:bg-transparent data-[state=open]:focus:bg-transparent`}
                 >
                   {item.title}
                 </NavigationMenuTrigger>
-                <NavigationMenuContent className="z-50 p-3">
+                {/* Right-aligned to the menu, which ends at the page gutter. A
+                    panel hung from its trigger's left edge ran off screen and
+                    made the page scroll sideways. */}
+                <NavigationMenuContent className="left-auto right-0 z-50 p-3">
                   <ul
                     className={
                       item.display === 'list'
                         ? 'grid w-[min(18rem,calc(100vw-3rem))] grid-cols-1 gap-2 xl:w-[min(20rem,calc(100vw-3rem))]'
-                        : // A left-anchored panel has less room the further
-                          // right its trigger sits, so it narrows below xl.
-                          'grid w-[min(28rem,calc(100vw-3rem))] grid-cols-1 gap-3 sm:grid-cols-2 xl:w-[min(34rem,calc(100vw-3rem))]'
+                        : 'grid w-[min(28rem,calc(100vw-3rem))] grid-cols-1 gap-3 sm:grid-cols-2 xl:w-[min(34rem,calc(100vw-3rem))]'
                     }
                   >
                     {item.items.map((link, j) => (
